@@ -283,6 +283,11 @@ let tasTotalCount=+localStorage.getItem('tas-total')||0;
 function saveSettings(){localStorage.setItem('azkar-settings',JSON.stringify(settings));}
 function saveProgress(){localStorage.setItem('azkar-progress',JSON.stringify(progress));}
 
+/* أذكار الصباح والمساء ترجع من الأول تلقائيًا: بعد إكمال القراءة وبعد إعادة فتح التطبيق */
+const AUTO_RESET_CATS=[137,141];
+AUTO_RESET_CATS.forEach(cid=>{delete progress[cid];});
+saveProgress();
+
 /* ---------- tabs ---------- */
 const TABS=['home','all','tasbih','settings'];
 function switchTab(name){
@@ -465,7 +470,7 @@ function updatePager(){
 function goPage(i){ readIdx=i; renderCard(i); updatePager(); }
 function movePage(dir){
   const n=readIdx+dir;
-  if(n<0||n>=readList.length){ if(dir>1||n>=readList.length){progress[readCatId]=readList.length;saveProgress();toast('أكملت القسم 🤲');} return; }
+  if(n<0||n>=readList.length){ if(dir>1||n>=readList.length){ if(AUTO_RESET_CATS.includes(readCatId)){delete progress[readCatId];}else{progress[readCatId]=readList.length;} saveProgress();toast('أكملت القسم 🤲');} return; }
   readIdx=n; renderCard(readIdx); updatePager();
 }
 // swipe
