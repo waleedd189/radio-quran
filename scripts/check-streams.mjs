@@ -1,5 +1,6 @@
 // فحص روابط البث: يقرأ كل url/fallback من index.html ويتأكد أنها ترد بصوت.
-// يكتب تقرير markdown في stream-report.md ويخرج بكود 1 لو في محطة ميتة.
+// يكتب تقرير markdown في stream-report.md ويخرج بكود 1 فقط لو في محطة متوقفة فعلا
+// (الرابط الأساسي ميت ومفيش بديل شغال). مشاكل الاحتياطي لوحدها تحذير بدون فشل.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -19,7 +20,7 @@ for (const e of entries) {
 const items = [...seen.values()];
 
 async function probe(url) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
@@ -36,8 +37,8 @@ async function probe(url) {
       if (!value || value.length === 0) throw new Error('رد فاضي');
       return { ok: true };
     } catch (err) {
-      if (attempt === 2) return { ok: false, why: err.name === 'AbortError' ? 'انتهت المهلة' : err.message };
-      await new Promise((r) => setTimeout(r, 3000));
+      if (attempt === 3) return { ok: false, why: err.name === 'AbortError' ? 'انتهت المهلة' : err.message };
+      await new Promise((r) => setTimeout(r, 5000));
     } finally {
       clearTimeout(timer);
     }
@@ -66,11 +67,12 @@ if (broken.length) {
   md += '\n';
 }
 if (degraded.length) {
-  md += '## روابط ميتة لكن الموقع لسه شغال بسبب البديل\n';
+  md += '## تحذير: روابط ميتة لكن الموقع لسه شغال بسبب البديل (مفيش إجراء مطلوب لو مؤقتة)\n';
   for (const d of degraded) md += `- ${d.name} [${d.kind}]: ${d.url} (${d.why})\n`;
   md += '\n';
 }
 if (!dead.length) md += 'كل الروابط شغالة.\n';
+if (!broken.length && degraded.length) md += 'مفيش محطة متوقفة. التحذيرات فوق مش بتأثر على التشغيل.\n';
 writeFileSync('stream-report.md', md);
 console.log(md);
-process.exit(dead.length ? 1 : 0);
+process.exit(broken.length ? 1 : 0);
