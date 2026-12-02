@@ -1,0 +1,46 @@
+name: فحص روابط البث
+
+on:
+  schedule:
+    - cron: '0 6 * * 5'   # كل جمعة 6 صباحا UTC (9 صباحا بتوقيت القاهرة)
+  workflow_dispatch:       # تشغيل يدوي من تبويب Actions
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: فحص الروابط
+        id: check
+        run: node scripts/check-streams.mjs
+        continue-on-error: true
+      - name: فتح أو تحديث بلاغ لو في رابط ميت
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="روابط بث ميتة (فحص أسبوعي)"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file stream-report.md
+          else
+            gh issue create --title "$title" --body-file stream-report.md
+          fi
+      - name: إغلاق البلاغ لو كل الروابط رجعت شغالة
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="روابط بث ميتة (فحص أسبوعي)"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          [ -n "$num" ] && gh issue close "$num" --comment "كل الروابط رجعت شغالة." || true
+      - name: إفشال التشغيل لو في رابط ميت (يوصل إيميل من GitHub)
+        if: steps.check.outcome == 'failure'
+        run: exit 1
