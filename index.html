@@ -684,6 +684,13 @@ body.light-mode .gp-status { color: var(--primary-dark); }
 body.light-mode .player-icon-btn { background: #eee; color: #555; }
 body.light-mode .player-icon-btn:hover { background: #e0e0e0; color: #000; }
 
+.data-badge {
+  display: inline-block; font-size: 0.72em; font-weight: 600; color: #fff;
+  border-radius: 10px; padding: 2px 9px; margin: 0 auto 8px;
+}
+.data-badge.light { background: var(--primary-color); }
+.data-badge.heavy { background: var(--secondary-color); }
+
 .mp-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0; }
 .gp-ctrl {
   background: rgba(255,255,255,0.06); border: none; color: #fff;
@@ -1013,6 +1020,9 @@ body.light-mode .volume-slider { background: #ddd; }
     <div class="gp-icobtns">
       <button class="player-icon-btn" id="wakeLockBtn" onclick="toggleWakeLock()" aria-label="إبقاء الشاشة مضاءة أثناء الاستماع" title="إبقاء الشاشة مضاءة">
         <i class="fas fa-lightbulb"></i>
+      </button>
+      <button class="player-icon-btn" id="dataSaverBtn" onclick="toggleDataSaver()" aria-label="وضع توفير البيانات" title="وضع توفير البيانات">
+        <i class="fas fa-signal"></i>
       </button>
     </div>
   </div>
@@ -1365,9 +1375,10 @@ let sleepTimer = null;
 let wakeLock = null;
 let retryCount = 0;
 let currentFallbackUrl = null;
+let waitingForNetwork = false;
 let radioRetryTimer = null;
 let radioSessionId = 0;
-const MAX_RETRIES = 2;
+const MAX_RETRIES = 4;
 let currentStreamUrl = null;
 let currentStationName = null;
 let mediaSessionBound = false;
@@ -1658,7 +1669,13 @@ function createStationCard(station) {
       <button onclick="playRadio('${escAttr(station.url)}', '${escAttr(name)}', this)"><i class="fas fa-play"></i> ${t.playButton}</button>
       <button class="stop-btn" onclick="stopRadio()"><i class="fas fa-stop"></i> ${t.stopButton}</button>
   ` : '';
-  
+
+  // شارة الاستهلاك تظهر فقط مع وضع توفير البيانات وعلى محطات البث المقاسة
+  const stRate = stationDataRate(station.url);
+  const dataBadge = (dataSaverOn && stRate && isStreamUrl(station.url))
+    ? `<span class="data-badge ${stRate <= 15 ? 'light' : 'heavy'}">📶 ~${stRate} ${currentLanguage === 'ar' ? 'م.ب/ساعة' : 'MB/hr'}</span>`
+    : '';
+
   const isFavorite = favorites.some(fav => fav.url === (station.url || station.completeQuranUrl || station.lessonsUrl || station.recordings?.[0]?.url));
   
   const favBtn = `<button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${escAttr(station.name.ar)}', '${escAttr(station.name.en)}', '${escAttr(station.img)}', '${escAttr(station.url || station.lessonsUrl || station.completeQuranUrl || '')}')" aria-label="${isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}">
@@ -1734,6 +1751,7 @@ function createStationCard(station) {
     ${favBtn}
     <img src="${station.img}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='icons/icon-192.png'" />
     <h2>${name}</h2>
+    ${dataBadge}
     <div class="card-buttons">${buttons}</div>
     <div class="progress-bar"></div>
   `;
@@ -1757,6 +1775,32 @@ function initializeStations() {
   });
   updateFavoritesSection();
 }
+
+// ===== وضع توفير البيانات =====
+const DATA_SAVER_KEY = 'radioDataSaver';
+let dataSaverOn = localStorage.getItem(DATA_SAVER_KEY) === '1';
+// استهلاك تقريبي بالميجابايت في الساعة حسب مصدر البث (قياس فعلي لترويسات الروابط الحالية)
+function stationDataRate(url) {
+  if (typeof url !== 'string') return null;
+  if (url.includes('quran-radio.org')) return 11;   // 24 kbps
+  if (url.includes('asurahosting.com')) return 86;  // 192 kbps
+  if (url.includes('qurango.net')) return 58;       // 128 kbps (الرئيسي والاحتياطي)
+  return null; // مصادر غير مقاسة لا نعرض لها تقديرًا
+}
+function toggleDataSaver() {
+  dataSaverOn = !dataSaverOn;
+  localStorage.setItem(DATA_SAVER_KEY, dataSaverOn ? '1' : '0');
+  const dsb = document.getElementById('dataSaverBtn');
+  if (dsb) dsb.classList.toggle('active', dataSaverOn);
+  showToast(dataSaverOn
+    ? (currentLanguage === 'ar' ? '📶 وضع توفير البيانات مُفعّل — ستظهر تكلفة كل محطة' : '📶 Data saver on — station data cost shown')
+    : (currentLanguage === 'ar' ? '📶 وضع توفير البيانات مُتوقف' : '📶 Data saver off'));
+  initializeStations();
+}
+(function initDataSaverBtn() {
+  const dsb = document.getElementById('dataSaverBtn');
+  if (dsb) dsb.classList.toggle('active', dataSaverOn);
+})();
 
 // === وظائف الراديو ===
 // ====== تطويرات المشغّل: Media Session + Wake Lock + معالجة الأخطاء + إعادة محاولة ======
@@ -1873,10 +1917,24 @@ function handlePlayerError() {
       radioRetryTimer = null;
       if (session !== radioSessionId || currentStreamUrl !== retryUrl || isLiveTVActive()) return;
       try { globalPlayer.src = retryUrl; globalPlayer.load(); globalPlayer.play().catch(()=>{}); } catch(e){}
-    }, 1500);
+    }, 1500 * retryCount); // فاصل متدرج: 1.5ث، 3ث، 4.5ث، 6ث
   } else {
-    showToast('⚠️ تعذر تشغيل البث. تحقق من الاتصال أو جرّب محطة أخرى.');
+    // لا نستسلم عند ضعف الشبكة: محاولة هادئة كل 30 ثانية حتى يعود البث أو يوقفه المستخدم
     retryCount = 0;
+    const waitSession = radioSessionId;
+    const waitingUrl = currentStreamUrl;
+    if (!waitingForNetwork) {
+      waitingForNetwork = true;
+      showToast(currentLanguage === 'ar'
+        ? '📶 البث متقطع بسبب الشبكة، سيستأنف تلقائيًا عند تحسّن الاتصال'
+        : '📶 Stream unstable, will resume automatically when the connection improves');
+    }
+    radioRetryTimer = setTimeout(() => {
+      radioRetryTimer = null;
+      if (waitSession !== radioSessionId || currentStreamUrl !== waitingUrl || isLiveTVActive()) return;
+      try { globalPlayer.src = waitingUrl; globalPlayer.load(); globalPlayer.play().catch(()=>{}); } catch(e){}
+      // عند استمرار الفشل يعود handlePlayerError لهذا الفرع ويجدد المؤقت
+    }, 30000);
   }
 }
 
@@ -1983,6 +2041,7 @@ function playRadio(url, stationName, elementToActivate) {
   const stMatch = allStations.find(st => st && st.url === url);
   currentFallbackUrl = (stMatch && stMatch.fallback && stMatch.fallback !== url) ? stMatch.fallback : null;
   retryCount = 0;
+  waitingForNetwork = false;
 
   // مزامنة فهرس المحطة لأزرار السابق/التالي
   const playable = playableStations();
@@ -2009,7 +2068,9 @@ function playRadio(url, stationName, elementToActivate) {
       playStartTime = Date.now();
       startTimeCounter();
       updateMediaSession();
-      showToast(`▶️ جاري تشغيل: ${stationName}`);
+      waitingForNetwork = false;
+      const dsRate = dataSaverOn ? stationDataRate(url) : null;
+      showToast(`▶️ جاري تشغيل: ${stationName}` + (dsRate ? ` (~${dsRate} ${currentLanguage === 'ar' ? 'م.ب/ساعة' : 'MB/hr'})` : ''));
     })
     .catch(error => {
       if (session !== radioSessionId || isLiveTVActive() || error.name === 'AbortError') return;
@@ -2433,6 +2494,21 @@ document.addEventListener('DOMContentLoaded', () => {
 // === كشف الاتصال بالإنترنت ===
 window.addEventListener('online', () => showToast('✅ تم استعادة الاتصال بالإنترنت'));
 window.addEventListener('offline', () => showToast('⚠️ لا يوجد اتصال بالإنترنت'));
+// استئناف البث فور عودة الإنترنت دون انتظار مؤقّت إعادة المحاولة
+window.addEventListener('online', () => {
+  if (!currentStreamUrl || isLiveTVActive()) return;
+  if (globalPlayer && !globalPlayer.paused && globalPlayer.readyState > 2) return; // يعمل بالفعل
+  retryCount = 0;
+  const resumeUrl = currentStreamUrl;
+  const resumeSession = radioSessionId;
+  clearTimeout(radioRetryTimer);
+  radioRetryTimer = null;
+  showToast(currentLanguage === 'ar' ? '🔄 عاد الاتصال بالإنترنت، جاري استئناف البث...' : '🔄 Back online, resuming...');
+  setTimeout(() => {
+    if (resumeSession !== radioSessionId || currentStreamUrl !== resumeUrl || isLiveTVActive()) return;
+    try { globalPlayer.src = resumeUrl; globalPlayer.load(); globalPlayer.play().catch(()=>{}); } catch(e){}
+  }, 800);
+});
 
 // === Service Worker للتخزين المؤقت (أوفلاين) ===
 function showUpdateBanner() {
