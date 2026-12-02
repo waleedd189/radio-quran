@@ -1364,6 +1364,7 @@ let timeInterval = null;
 let sleepTimer = null;
 let wakeLock = null;
 let retryCount = 0;
+let currentFallbackUrl = null;
 let radioRetryTimer = null;
 let radioSessionId = 0;
 const MAX_RETRIES = 2;
@@ -1426,7 +1427,7 @@ const section1Stations = [
 
 const section2Stations = [
   { name: {ar: "إذاعة القاهرة", en: "Cairo Radio"}, img: "https://7nen.do.am/_ph/6/1/660752318.jpg", url: "https://n0b.radiojar.com/8s5u5tpdtwzuv" },
-  { name: {ar: "إذاعة نابلس", en: "Nablus Radio"}, img: "https://7nen.do.am/_ph/6/842159606.jpg", url: "https://quran-radio.org:8443/;?type=http&nocache=13" },
+  { name: {ar: "إذاعة نابلس", en: "Nablus Radio"}, img: "https://7nen.do.am/_ph/6/842159606.jpg", url: "https://quran-radio.org:8080/;?type=http&nocache=29" },
   { name: {ar: "إذاعة السعودية", en: "Saudi Radio"}, img: "https://7nen.do.am/_ph/6/1/730393383.jpg", url: "https://backup.qurango.net/radio/abdulrahman_alsudaes/%D8%A3%D8%AB%D9%8A%D8%B1%20%D8%B1%D8%A7%D8%AF%D9%8A%D9%88.mp3" }
 ];
 
@@ -1439,34 +1440,40 @@ const section3Stations = [
   { 
     name: {ar: "الشيخ عبدالباسط", en: "Sheikh Abdul Basit"}, 
     img: "https://7nen.do.am/_ph/6/1/788498118.jpg", 
-    url: "https://qurango.net/radio/abdulbasit_abdulsamad.mp3" 
+    url: "https://qurango.net/radio/abdulbasit_abdulsamad.mp3",
+    fallback: "https://backup.qurango.net/radio/abdulbasit_abdulsamad"
   },
   { 
     name: {ar: "الشيخ محمود علي البنا", en: "Sheikh Mahmoud Ali Al-Banna"}, 
     img: "https://7nen.do.am/_ph/6/1/592190149.jpg", 
-    url: "https://backup.qurango.net/radio/mahmoud_ali__albanna" 
+    url: "https://backup.qurango.net/radio/mahmoud_ali__albanna",
+    fallback: "https://qurango.net/radio/mahmoud_ali__albanna"
   },
   { 
     name: {ar: "الشيخ مصطفى إسماعيل", en: "Sheikh Mustafa Ismail"}, 
     img: "https://7nen.do.am/_ph/6/1/49597189.jpg", 
-    url: "https://backup.qurango.net/radio/mustafa_ismail" 
+    url: "https://backup.qurango.net/radio/mustafa_ismail",
+    fallback: "https://qurango.net/radio/mustafa_ismail"
   },
   { 
     name: {ar: "الشيخ محمد صديق المنشاوي", en: "Sheikh Al-Minshawi"}, 
     img: "https://i.postimg.cc/tJ0v8zZn/image.jpg", 
-    url: "https://server03.quran-uni.com:7036/;*.mp3", 
+    url: "https://qurango.net/radio/mohammed_siddiq_alminshawi",
+    fallback: "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi", 
     mushafUrl: "Al-Minshawi.html", 
     ruwayaUrl: "Al-Minshawi.html" 
   },
   { 
     name: {ar: "الشيخ أحمد العجمي", en: "Sheikh Ahmed Al-Ajmi"}, 
     img: "https://7nen.do.am/_ph/6/1/979378293.jpg", 
-    url: "https://qurango.net/radio/ahmad_alajmy.mp3" 
+    url: "https://qurango.net/radio/ahmad_alajmy.mp3",
+    fallback: "https://backup.qurango.net/radio/ahmad_alajmy"
   },
   { 
     name: {ar: "الشيخ مشاري راشد", en: "Sheikh Mishary Rashid"}, 
     img: "https://7nen.do.am/_ph/6/1/526518923.jpg", 
-    url: "https://qurango.net/radio/mishary_alafasi.mp3", 
+    url: "https://qurango.net/radio/mishary_alafasi.mp3",
+    fallback: "https://backup.qurango.net/radio/mishary_alafasi",
     completeQuranUrl: "mishari-rashid.html" 
   },
   { 
@@ -1480,13 +1487,14 @@ const section3Stations = [
   { 
     name: {ar: "الشيخ محمد محمود الطبلاوي", en: "Sheikh Mohammed Mahmoud Al-Tablaway"}, 
     img: "https://i.postimg.cc/s2b9FP4x/mhmd-mhmwd-altblawy.jpg", 
-    url: "https://backup.qurango.net/radio/mohammed_altblawy",
+    url: "https://qurango.net/radio/mohammad_altablaway",
     completeQuranUrl: "tablawi.html"
   },
   { 
     name: {ar: "الشيخ إدريس أبكر", en: "Sheikh Idrees Abkar"}, 
     img: "https://7nen.do.am/_ph/6/1/695351424.jpg", 
-    url: "https://backup.qurango.net/radio/idrees_abkr" 
+    url: "https://backup.qurango.net/radio/idrees_abkr",
+    fallback: "https://qurango.net/radio/idrees_abkr"
   },
   { 
     name: {ar: "الشيخ سعد الغامدي", en: "Sheikh Saad Al-Ghamdi"}, 
@@ -1496,18 +1504,21 @@ const section3Stations = [
   { 
     name: {ar: "الشيخ مصطفى اللاهوني", en: "Sheikh Mustafa Al-Lahouni"}, 
     img: "https://7nen.do.am/_ph/6/1/586864154.jpg", 
-    url: "https://backup.qurango.net/radio/mustafa_allahoni" 
+    url: "https://qurango.net/radio/mustafa_allahoni",
+    fallback: "https://backup.qurango.net/radio/mustafa_allahoni" 
   },
   { 
     name: {ar: "الشيخ فارس عباد", en: "Sheikh Fares Abbad"}, 
     img: "https://tvquran.com/uploads/authors/images/%D9%81%D8%A7%D8%B1%D8%B3%20%D8%B9%D8%A8%D8%A7%D8%AF.jpg", 
-    url: "https://qurango.net/radio/fares_abbad.mp3", 
+    url: "https://qurango.net/radio/fares_abbad.mp3",
+    fallback: "https://backup.qurango.net/radio/fares_abbad",
     completeQuranUrl: "fares-abbad.html" 
   },
   { 
     name: {ar: "الشيخ ماهر المعيقلي", en: "Sheikh Maher Al-Muaiqly"}, 
     img: "https://i.postimg.cc/WzgpPS5k/image.png", 
-    url: "https://server03.quran-uni.com:7005/;*.mp3" 
+    url: "https://qurango.net/radio/maher_almuaiqly.mp3",
+    fallback: "https://backup.qurango.net/radio/maher"
   },
   { 
     name: {ar: "الشيخ ناصر القطامي", en: "Sheikh Nasser Al-Qatami"}, 
@@ -1835,6 +1846,21 @@ function handlePlayerError() {
   // أخطاء/وعود قديمة بعد إيقاف الصوت لا يجوز أن تعيد تشغيله فوق التلفزيون.
   if (isLiveTVActive() || !currentStreamUrl || !globalPlayer.getAttribute('src')) return;
   if (radioRetryTimer !== null) return;
+  // إن وُجد رابط احتياطي للمحطة نجرّبه مرة واحدة قبل إعادة المحاولة على نفس الرابط
+  if (currentFallbackUrl) {
+    const fb = currentFallbackUrl;
+    currentFallbackUrl = null;
+    currentStreamUrl = fb;
+    retryCount = 0;
+    const fbSession = radioSessionId;
+    showToast('🔄 الرابط الأساسي لا يستجيب، نجرّب الرابط الاحتياطي...');
+    radioRetryTimer = setTimeout(() => {
+      radioRetryTimer = null;
+      if (fbSession !== radioSessionId || currentStreamUrl !== fb || isLiveTVActive()) return;
+      try { globalPlayer.src = fb; globalPlayer.load(); globalPlayer.play().catch(()=>{}); } catch(e){}
+    }, 1200);
+    return;
+  }
   bufferingLoader.style.display = 'none';
   playingIndicator.style.display = 'none';
   releaseWakeLock();
@@ -1953,6 +1979,9 @@ function playRadio(url, stationName, elementToActivate) {
   // تتبع الحالة الحالية
   currentStreamUrl = url;
   currentStationName = stationName;
+  // رابط احتياطي لنفس المحطة يُجرَّب تلقائيًا عند فشل الأساسي
+  const stMatch = allStations.find(st => st && st.url === url);
+  currentFallbackUrl = (stMatch && stMatch.fallback && stMatch.fallback !== url) ? stMatch.fallback : null;
   retryCount = 0;
 
   // مزامنة فهرس المحطة لأزرار السابق/التالي
