@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مصحف الشيخ محمد صديق المنشاوي - استمع إلى تلاوات القرآن الكريم بصوت الشيخ المنشاوي">
+    <meta name="keywords" content="قرآن, المنشاوي, محمد صديق المنشاوي, تلاوات, مصحف">
+    <title>مصحف الشيخ محمد صديق المنشاوي</title>
+    
+    <!-- الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- تحسينات الأداء -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="//archive.org">
+    
+    <style>
+        /* ===== متغيرات التصميم ===== */
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #FF9800;
+            --third-color: #2196F3;
+            --fourth-color: #9C27B0;
+            --fifth-color: #F44336;
+            --background-color: #111;
+            --card-background: rgba(34, 34, 34, 0.9);
+            --text-color: #fff;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --hover-color: #333;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --transition-speed: 0.3s;
+        }
+
+        /* ===== الأساسيات ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #111 0%, #333 100%);
+            color: var(--text-color);
+            text-align: center;
+            padding: 30px 10px 80px; /* إضافة مساحة أسفل المشغل */
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== العناوين ===== */
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, var(--primary-color), #81C784);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        h1::before, h1::after {
+            content: "﴿";
+            color: var(--primary-color);
+            margin: 0 10px;
+            font-size: 1.2em;
+        }
+
+        h1::after {
+            content: "﴾";
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        /* ===== أزرار التحكم ===== */
+        .controls-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .control-btn {
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .back-btn { background: var(--third-color); }
+        .share-btn { background: var(--primary-color); }
+        .sleep-timer-btn { background: var(--fourth-color); }
+        .control-btn.active {
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        /* ===== الحاوية الرئيسية ===== */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ===== بطاقة القسم ===== */
+        .section-card {
+            background: var(--card-background);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* ===== قائمة المصحف المرتل ===== */
+        .murattal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .surah-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surah-item:hover, .surah-item.active {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .surah-item.playing::after {
+            content: '\f04b';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+
+        /* ===== قائمة روائع المنشاوي (المنسدلة) ===== */
+        .rawae-dropdown {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            color: white;
+            font-size: 1em;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            margin-bottom: 20px;
+        }
+
+        .rawae-dropdown:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .rawae-dropdown option {
+            background: #333;
+            color: white;
+            padding: 10px;
+        }
+
+        .play-rawae-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .play-rawae-btn:hover {
+            background: #F57C00;
+            transform: translateY(-2px);
+        }
+
+        /* ===== مشغل الصوت ===== */
+        .player-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-background);
+            backdrop-filter: blur(15px);
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            z-index: 1000;
+            transform: translateY(100%); /* مخفي افتراضيًا */
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .player-container.active {
+            transform: translateY(0); /* يظهر عند التشغيل */
+        }
+
+        .player-info {
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        .player-title {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        #audioPlayer {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .close-player-btn {
+            background: #F44336;
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== زر الواتساب ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(37,211,102,0.5);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            z-index: 1000;
+            border: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        /* ===== النوافذ المنبثقة ===== */
+        .modal {
+            display: none; /* مخفي افتراضيًا */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .timer-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .timer-option {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .timer-option:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .timer-option.selected {
+            background: var(--fourth-color);
+            box-shadow: 0 0 15px rgba(156,39,176,0.5);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all var(--transition-speed) ease;
+            font-weight: 600;
+        }
+
+        .modal-cancel {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal-cancel:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-confirm {
+            background: var(--fourth-color);
+        }
+
+        .modal-confirm:hover {
+            background: #7B1FA2;
+        }
+
+        .timer-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(156,39,176,0.1);
+            border-radius: 12px;
+            color: var(--fourth-color);
+            font-size: 1em;
+            display: none; /* مخفي افتراضيًا */
+            text-align: center;
+            border: 1px solid rgba(156,39,176,0.2);
+        }
+        
+        .timer-status #timerCountdown {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+
+        /* للهواتف */
+        @media (max-width: 600px) {
+            .murattal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            .player-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            #audioPlayer {
+                max-width: 100%;
+            }
+            .controls-container { 
+                top: 15px; 
+                left: 15px;
+                gap: 8px;
+            }
+            .control-btn { 
+                font-size: 0.8em; 
+                padding: 8px 12px;
+            }
+            .whatsapp-float { 
+                width: 55px; 
+                height: 55px; 
+                bottom: 20px; 
+                right: 20px; 
+            }
+            .whatsapp-float svg { 
+                width: 26px; 
+                height: 26px; 
+            }
+            .timer-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .modal-content {
+                padding: 25px 20px;
+            }
+        }
+        /* ===== عداد الزوار ===== */
+        .visitor-counter-section {
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.05);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            direction: ltr; /* لجعل الأرقام تظهر من اليسار لليمين بشكل صحيح */
+        }
+
+        .counter-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .counter-icon {
+            font-size: 1.5em;
+            color: var(--primary-color);
+        }
+
+        .counter-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .counter-label {
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        .counter-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--secondary-color); /* ذهبي/برتقالي */
+            font-family: 'Cairo', sans-serif;
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+        }        
+    </style>
+</head>
+<body>
+    <!-- ===== أزرار التحكم ===== -->
+    <div class="controls-container">
+        <button class="control-btn back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-right"></i>
+            <span>رجوع</span>
+        </button>
+        <button class="control-btn share-btn" onclick="shareApp()">
+            <i class="fas fa-share-alt"></i>
+            <span>مشاركة</span>
+        </button>
+        <button class="control-btn sleep-timer-btn" id="sleepTimerBtn" onclick="toggleSleepTimer()">
+            <i class="fas fa-clock"></i>
+            <span>مؤقت النوم</span>
+        </button>
+    </div>
+
+    <header>
+        <h1>مصحف الشيخ محمد صديق المنشاوي</h1>
+        <p class="subtitle">رحمه الله رحمة واسعة</p>
+    </header>
+
+    <div class="main-container">
+        <!-- ===== قسم المصحف المرتل ===== -->
+        <section class="section-card">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> المصحف المرتل</h2>
+            <div class="murattal-grid" id="murattal-list">
+                <!-- سيتم إضافة السور هنا بواسطة الجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- ===== قسم روائع المنشاوي ===== -->
+        <section class="section-card">
+            <h2 class="section-title"><i class="fas fa-star"></i> روائع المنشاوي</h2>
+            <select class="rawae-dropdown" id="rawaeDropdown">
+                <option value="">اختر تلاوة نادرة...</option>
+                <!-- سيتم إضافة الخيارات هنا بواسطة الجافاسكريبت -->
+            </select>
+            <button class="play-rawae-btn" id="playRawaeBtn">
+                <i class="fas fa-play-circle"></i>
+                <span>تشغيل التلاوة المختارة</span>
+            </button>
+        </section>
+    </div>
+
+    <!-- مشغل الصوت المخفي -->
+    <div class="player-container" id="playerContainer">
+        <div class="player-info">
+            <div class="player-title" id="playerTitle">عنوان التلاوة</div>
+        </div>
+        <audio id="audioPlayer" controls></audio>
+        <button class="close-player-btn" id="closePlayerBtn">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- ===== زر الواتساب ===== -->
+    <button class="whatsapp-float" onclick="reportBrokenLink(); return false;" id="whatsappBtn">
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.893 3.488"/>
+        </svg>
+    </button>
+
+    <!-- ===== نافذة مؤقت النوم ===== -->
+    <div class="modal" id="sleepTimerModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="fas fa-moon"></i>
+                مؤقت النوم
+            </div>
+            <div class="timer-options">
+                <button class="timer-option" data-minutes="5">5 دقائق</button>
+                <button class="timer-option" data-minutes="10">10 دقائق</button>
+                <button class="timer-option" data-minutes="15">15 دقيقة</button>
+                <button class="timer-option" data-minutes="30">30 دقيقة</button>
+                <button class="timer-option" data-minutes="45">45 دقيقة</button>
+                <button class="timer-option" data-minutes="60">60 دقيقة</button>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-cancel" onclick="closeSleepTimerModal()">إلغاء</button>
+                <button class="modal-btn modal-confirm" onclick="setSleepTimer()">تأكيد</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="timer-status" id="timerStatus">
+        سيتم إيقاف التشغيل خلال: <span id="timerCountdown">00:00</span>
+    </div>
+
+    <script>
+        // --- بيانات المصحف المرتل (روابط جديدة محدثة) ---
+        const murattalData = [
+            { name: "الفاتحة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/001-Al-fatiha-Up-By-MusleM.mp3" },
+            { name: "البقرة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/002-Al-baqara-Up-By-MusleM.mp3" },
+            { name: "آل عمران", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/003-Aal-e-imran-Up-By-MusleM.mp3" },
+            { name: "النساء", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/004-An-nisa-Up-By-MusleM.mp3" },
+            { name: "المائدة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/005-Al-maeda-Up-By-MusleM.mp3" },
+            { name: "الأنعام", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/006-Al-anaam-Up-By-MusleM.mp3" },
+            { name: "الأعراف", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/007-Al-araf-Up-By-MusleM.mp3" },
+            { name: "الأنفال", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/008-Al-anfal-Up-By-MusleM.mp3" },
+            { name: "التوبة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/009-At-tawba-Up-By-MusleM.mp3" },
+            { name: "يونس", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/010-Yunus-Up-By-MusleM.mp3" },
+            { name: "هود", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/011-Hud-Up-By-MusleM.mp3" },
+            { name: "يوسف", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/012-Yusuf-Up-By-MusleM.mp3" },
+            { name: "الرعد", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/013-Ar-rad-Up-By-MusleM.mp3" },
+            { name: "إبراهيم", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/014-Ibrahim-Up-By-MusleM.mp3" },
+            { name: "الحجر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/015-Al-hijr-Up-By-MusleM.mp3" },
+            { name: "النحل", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/016-An-nahl-Up-By-MusleM.mp3" },
+            { name: "الإسراء", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/017-Al-isra-Up-By-MusleM.mp3" },
+            { name: "الكهف", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/018-Al-kahf-Up-By-MusleM.mp3" },
+            { name: "مريم", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/019-Maryam-Up-By-MusleM.mp3" },
+            { name: "طه", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/020-Taha-Up-By-MusleM.mp3" },
+            { name: "الأنبياء", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/021-Al-anbiya-Up-By-MusleM.mp3" },
+            { name: "الحج", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/022-Al-hajj-Up-By-MusleM.mp3" },
+            { name: "المؤمنون", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/023-Al-mumenoon-Up-By-MusleM.mp3" },
+            { name: "النور", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/024-An-noor-Up-By-MusleM.mp3" },
+            { name: "الفرقان", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/025-Al-furqan-Up-By-MusleM.mp3" },
+            { name: "الشعراء", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/026-Ash-shuara-Up-By-MusleM.mp3" },
+            { name: "النمل", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/027-An-naml-Up-By-MusleM.mp3" },
+            { name: "القصص", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/028-Al-qasas-Up-By-MusleM.mp3" },
+            { name: "العنكبوت", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/029-Al-ankaboot-Up-By-MusleM.mp3" },
+            { name: "الروم", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/030-Ar-room-Up-By-MusleM.mp3" },
+            { name: "لقمان", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/031-Luqman-Up-By-MusleM.mp3" },
+            { name: "السجدة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/032-As-sajda-Up-By-MusleM.mp3" },
+            { name: "الأحزاب", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/033-Al-ahzab-Up-By-MusleM.mp3" },
+            { name: "سبأ", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/034-Saba-Up-By-MusleM.mp3" },
+            { name: "فاطر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/035-Fatir-Up-By-MusleM.mp3" },
+            { name: "يس", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/036-Ya-seen-Up-By-MusleM.mp3" },
+            { name: "الصافات", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/037-As-saaffat-Up-By-MusleM.mp3" },
+            { name: "ص", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/038-Sad-Up-By-MusleM.mp3" },
+            { name: "الزمر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/039-Az-zumar-Up-By-MusleM.mp3" },
+            { name: "غافر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/040-Ghafir-Up-By-MusleM.mp3" },
+            { name: "فصلت", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/041-Fussilat-Up-By-MusleM.mp3" },
+            { name: "الشورى", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/042-Ash-shura-Up-By-MusleM.mp3" },
+            { name: "الزخرف", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/043-Az-zukhruf-Up-By-MusleM.mp3" },
+            { name: "الدخان", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/044-Ad-dukhan-Up-By-MusleM.mp3" },
+            { name: "الجاثية", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/045-Al-jathiya-Up-By-MusleM.mp3" },
+            { name: "الأحقاف", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/046-Al-ahqaf-Up-By-MusleM.mp3" },
+            { name: "محمد", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/047-Muhammad-Up-By-MusleM.mp3" },
+            { name: "الفتح", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/048-Al-fath-Up-By-MusleM.mp3" },
+            { name: "الحجرات", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/049-Al-hujraat-Up-By-MusleM.mp3" },
+            { name: "ق", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/050-Qaf-Up-By-MusleM.mp3" },
+            { name: "الذاريات", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/051-Adh-dhariyat-Up-By-MusleM.mp3" },
+            { name: "الطور", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/052-At-tur-Up-By-MusleM.mp3" },
+            { name: "النجم", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/053-An-najm-Up-By-MusleM.mp3" },
+            { name: "القمر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/054-Al-qamar-Up-By-MusleM.mp3" },
+            { name: "الرحمن", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/055-Ar-rahman-Up-By-MusleM.mp3" },
+            { name: "الواقعة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/056-Al-waqia-Up-By-MusleM.mp3" },
+            { name: "الحديد", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/057-Al-hadid-Up-By-MusleM.mp3" },
+            { name: "المجادلة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/058-Al-mujadala-Up-By-MusleM.mp3" },
+            { name: "الحشر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/059-Al-hashr-Up-By-MusleM.mp3" },
+            { name: "الممتحنة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/060-Al-mumtahana-Up-By-MusleM.mp3" },
+            { name: "الصف", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/061-As-saff-Up-By-MusleM.mp3" },
+            { name: "الجمعة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/062-Al-jumua-Up-By-MusleM.mp3" },
+            { name: "المنافقون", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/063-Al-munafiqoon-Up-By-MusleM.mp3" },
+            { name: "التغابن", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/064-At-taghabun-Up-By-MusleM.mp3" },
+            { name: "الطلاق", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/065-At-talaq-Up-By-MusleM.mp3" },
+            { name: "التحريم", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/066-At-tahrim-Up-By-MusleM.mp3" },
+            { name: "الملك", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/067-Al-mulk-Up-By-MusleM.mp3" },
+            { name: "القلم", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/068-Al-qalam-Up-By-MusleM.mp3" },
+            { name: "الحاقة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/069-Al-haaqqa-Up-By-MusleM.mp3" },
+            { name: "المعارج", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/070-Al-maarij-Up-By-MusleM.mp3" },
+            { name: "نوح", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/071-Nooh-Up-By-MusleM.mp3" },
+            { name: "الجن", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/072-Al-jinn-Up-By-MusleM.mp3" },
+            { name: "المزمل", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/073-Al-muzzammil-Up-By-MusleM.mp3" },
+            { name: "المدثر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/074-Al-muddaththir-Up-By-MusleM.mp3" },
+            { name: "القيامة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/075-Al-qiyama-Up-By-MusleM.mp3" },
+            { name: "الإنسان", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/076-Al-insan-Up-By-MusleM.mp3" },
+            { name: "المرسلات", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/077-Al-mursalat-Up-By-MusleM.mp3" },
+            { name: "النبأ", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/078-An-naba-Up-By-MusleM.mp3" },
+            { name: "النازعات", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/079-An-naziat-Up-By-MusleM.mp3" },
+            { name: "عبس", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/080-Abasa-Up-By-MusleM.mp3" },
+            { name: "التكوير", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/081-At-takwir-Up-By-MusleM.mp3" },
+            { name: "الانفطار", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/082-Al-infitar-Up-By-MusleM.mp3" },
+            { name: "المطففين", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/083-Al-mutaffifin-Up-By-MusleM.mp3" },
+            { name: "الانشقاق", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/084-Al-inshiqaq-Up-By-MusleM.mp3" },
+            { name: "البروج", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/085-Al-burooj-Up-By-MusleM.mp3" },
+            { name: "الطارق", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/086-At-tariq-Up-By-MusleM.mp3" },
+            { name: "الأعلى", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/087-Al-ala-Up-By-MusleM.mp3" },
+            { name: "الغاشية", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/088-Al-ghashiya-Up-By-MusleM.mp3" },
+            { name: "الفجر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/089-Al-fajr-Up-By-MusleM.mp3" },
+            { name: "البلد", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/090-Al-balad-Up-By-MusleM.mp3" },
+            { name: "الشمس", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/091-Ash-shams-Up-By-MusleM.mp3" },
+            { name: "الليل", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/092-Al-layl-Up-By-MusleM.mp3" },
+            { name: "الضحى", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/093-Ad-dhuha-Up-By-MusleM.mp3" },
+            { name: "الشرح", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/094-As-sharh-Up-By-MusleM.mp3" },
+            { name: "التين", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/095-At-tin-Up-By-MusleM.mp3" },
+            { name: "العلق", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/096-Al-alaq-Up-By-MusleM.mp3" },
+            { name: "القدر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/097-Al-qadr-Up-By-MusleM.mp3" },
+            { name: "البينة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/098-Al-bayyina-Up-By-MusleM.mp3" },
+            { name: "الزلزلة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/099-Az-zalzala-Up-By-MusleM.mp3" },
+            { name: "العاديات", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/100-Al-adiyat-Up-By-MusleM.mp3" },
+            { name: "القارعة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/101-Al-qaria-Up-By-MusleM.mp3" },
+            { name: "التكاثر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/102-At-takathur-Up-By-MusleM.mp3" },
+            { name: "العصر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/103-Al-asr-Up-By-MusleM.mp3" },
+            { name: "الهمزة", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/104-Al-humaza-Up-By-MusleM.mp3" },
+            { name: "الفيل", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/105-Al-fil-Up-By-MusleM.mp3" },
+            { name: "قريش", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/106-Quraish-Up-By-MusleM.mp3" },
+            { name: "الماعون", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/107-Al-maun-Up-By-MusleM.mp3" },
+            { name: "الكوثر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/108-Al-kauther-Up-By-MusleM.mp3" },
+            { name: "الكافرون", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/109-Al-kafiroon-Up-By-MusleM.mp3" },
+            { name: "النصر", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/110-An-nasr-Up-By-MusleM.mp3" },
+            { name: "المسد", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/111-Al-masadd-Up-By-MusleM.mp3" },
+            { name: "الإخلاص", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/112-Al-ikhlas-Up-By-MusleM.mp3" },
+            { name: "الفلق", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/113-Al-falaq-Up-By-MusleM.mp3" },
+            { name: "الناس", url: "https://archive.org/download/Muhamad-Seddik_Al-Menchaoui_Murattal_Radio-Masr_up-by-muslem/114-An-nas-Up-By-MusleM.mp3" }
+        ];
+
+        // --- بيانات روائع المنشاوي (الروابط التي أرسلتها) ---
+        // القائمة كاملة: تمت إعادة بنائها من مكتبة أرشيف Torath_Mensheoui-1 (692 تسجيلة) بعد إعادة تسمية ملفاتها
+        const rawaeData = [
+            { name: "النور 35 - 41", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/001-135-41-up_by_muslem.ettounssi.mp3" },
+            { name: "ماتيسر من سورة الروم من اسيوط", url: "https://ia902807.us.archive.org/1/items/sheikh-al-minshawi-surah-ar-rum/Quran%20recitation%20for%20Maghrib%20prayer%2C%202nd%20of%20Ramadan%2C%20Sheikh%20Al-Minshawi%2C%20Surah%20Ar-Rum.mp3" },
+            { name: "ابراهيم 12-23 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/002-112-23-up_by_muslem.ettounssi.mp3" },
+            { name: "ال عمران 1-7", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/003-11-7-up_by_muslem.ettounssi.mp3" },
+            { name: "الاحزاب 18-34 من عام 1950", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/004-118-341950-up_by_muslem.ettounssi.mp3" },
+            { name: "الاحزاب من الاية 21 الى الاية 48 من سوهاج", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/005-12148-up_by_muslem.ettounssi.mp3" },
+            { name: "الاسراء 1 - 14 والنجم 1- 18 جامع الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/006-11-141-18-up_by_muslem.ettounssi.mp3" },
+            { name: "الاسراء 1-23", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/007-11-23-up_by_muslem.ettounssi.mp3" },
+            { name: "الاعراف 31-40 من مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/008-131-40-up_by_muslem.ettounssi.mp3" },
+            { name: "الانبياء 1-35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/009-11-35-up_by_muslem.ettounssi.mp3" },
+            { name: "الانعام 12 - 38 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/010-112-38-up_by_muslem.ettounssi.mp3" },
+            { name: "الانفال 1-41", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/011-11-41-up_by_muslem.ettounssi.mp3" },
+            { name: "الانفطار الفجر العلق القارعة الفاتحة اوائل وخواتيم البقرة- من ادفو مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/012-1--up_by_muslem.ettounssi.mp3" },
+            { name: "البقرة 1-7", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/013-11-7-up_by_muslem.ettounssi.mp3" },
+            { name: "البقرة 284-286 وال عمران 1-18 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/014-1284-2861-18-up_by_muslem.ettounssi.mp3" },
+            { name: "البقرة 75-92 من الاذاعة السورية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/015-175-92-up_by_muslem.ettounssi.mp3" },
+            { name: "التوبة 18 - 33", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/016-118-33-up_by_muslem.ettounssi.mp3" },
+            { name: "التوبة 18-22 العلق القارعة-صلاة جمعة 1965 - افتتاح مسجد المنشاوي في حدائق القبة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/017-118-22-1965--up_by_muslem.ettounssi.mp3" },
+            { name: "الجاثية من الاية 1 الى الاية 30", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/018-1130-up_by_muslem.ettounssi.mp3" },
+            { name: "الحج 23-30 من الاسكنرية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/019-123-30-up_by_muslem.ettounssi.mp3" },
+            { name: "الحج من أولها الى الاية 18 سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/020-118-up_by_muslem.ettounssi.mp3" },
+            { name: "الحجر 53 - النحل 6 ناقصة أية البدء و ختام التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/021-153-6-up_by_muslem.ettounssi.mp3" },
+            { name: "الحجرات 13-18 وق 1-4 من المسجد الاقصى 1960", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/022-113-181-41960-up_by_muslem.ettounssi.mp3" },
+            { name: "الحديد 7-24 ثم الاية 28-29 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/023-17-2428-29-up_by_muslem.ettounssi.mp3" },
+            { name: "الحشر من الاية 18 الى آخرها والانشقاق والبروج والعلق القارعة والفاتحة وأول البقرة وآخرها- الاقصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/024-118--up_by_muslem.ettounssi.mp3" },
+            { name: "الذاريات 1- نهاية السورة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/025-11--up_by_muslem.ettounssi.mp3" },
+            { name: "الرعد 1-14", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/026-11-14-up_by_muslem.ettounssi.mp3" },
+            { name: "الروم من الاية 17 الى الاية 37 جامع الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/027-11737-up_by_muslem.ettounssi.mp3" },
+            { name: "الروم من الاية 17 الى الاية 47", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/028-11747-up_by_muslem.ettounssi.mp3" },
+            { name: "الزخر68- 89 الدخان 1-8 و القدر -من مسجد الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/029-168-891-8--up_by_muslem.ettounssi.mp3" },
+            { name: "الزخرف 34 - 64 جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/030-134-64-up_by_muslem.ettounssi.mp3" },
+            { name: "الزمر 1-31 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/031-11-31-up_by_muslem.ettounssi.mp3" },
+            { name: "السجدة 1-19 والعلق 1-8 نسخة صوت القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/032-11-191-8-up_by_muslem.ettounssi.mp3" },
+            { name: "السجدة من الاية 16 الى الاحزاب الاية 9", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/033-1169-up_by_muslem.ettounssi.mp3" },
+            { name: "الشعراء 1- 90 نسخة رائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/034-11-90-up_by_muslem.ettounssi.mp3" },
+            { name: "الشعراء 69 - 89 من مسجد الفولي بالمنيا من مصر(2)", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/035-169-892-up_by_muslem.ettounssi.mp3" },
+            { name: "الشورى 1-19 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/036-11-19-up_by_muslem.ettounssi.mp3" },
+            { name: "الصافات 108-148 جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/037-1108-148-up_by_muslem.ettounssi.mp3" },
+            { name: "الصف 1-10 جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/038-11-10-up_by_muslem.ettounssi.mp3" },
+            { name: "العنكبوت 46-الروم 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/039-146-6-up_by_muslem.ettounssi.mp3" },
+            { name: "الفاتحة والبقرة 1-29", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/040-11-29-up_by_muslem.ettounssi.mp3" },
+            { name: "الفتح 27 - 29 والحجرات وق 1-11 ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/041-127-291-11-up_by_muslem.ettounssi.mp3" },
+            { name: "الفرقان 1-31 من تلاوات سوريافي الخمسينات", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/042-11-31-up_by_muslem.ettounssi.mp3" },
+            { name: "الفرقان 53 - 77 و الشعراء 1-3 من تلاوات العراق 1965", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/043-153-771-31965-up_by_muslem.ettounssi.mp3" },
+            { name: "القصص 1-45", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/044-11-45-up_by_muslem.ettounssi.mp3" },
+            { name: "القمر 12 - الرحمن 27 -ناقصة بداية التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/045-112-27--up_by_muslem.ettounssi.mp3" },
+            { name: "الكهف 18-57 ناقص بداية التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/046-118-57-up_by_muslem.ettounssi.mp3" },
+            { name: "المؤمنون 1 - 29 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/047-11-29-up_by_muslem.ettounssi.mp3" },
+            { name: "المؤمنون 84-118 من مسجد الحسين - جودة ضعيفة ولكن رائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/048-184-118--up_by_muslem.ettounssi.mp3" },
+            { name: "المائدة 15-40 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/049-115-40-up_by_muslem.ettounssi.mp3" },
+            { name: "المائدة 20 - 40 من تلاوات سوريا الرائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/050-120-40-up_by_muslem.ettounssi.mp3" },
+            { name: "الملك 10- 30 نهاية السورة - ناقص اولها وآخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/051-110-30--up_by_muslem.ettounssi.mp3" },
+            { name: "النازعات المطففين الكوثر الفلق والناس نادر جدا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/052-1-up_by_muslem.ettounssi.mp3" },
+            { name: "النحل 1-30 من تلاوات القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/053-11-30-up_by_muslem.ettounssi.mp3" },
+            { name: "النحل من الاية 125 الى الاية 128 والاسراء من الاية 1 الى الاية 14 جامع الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/054-1125128114-up_by_muslem.ettounssi.mp3" },
+            { name: "النساء 11-14", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/055-111-14-up_by_muslem.ettounssi.mp3" },
+            { name: "النساء 94-114 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/056-194-114-up_by_muslem.ettounssi.mp3" },
+            { name: "النمل 1-29 من القصر الجمهوري بالعراق 1965", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/057-11-291965-up_by_muslem.ettounssi.mp3" },
+            { name: "الواقعة 1-96 والحديد 1-3 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/058-11-961-3-up_by_muslem.ettounssi.mp3" },
+            { name: "الواقعة من الاية 58 الى الاية 62 حفلة بالاقصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/059-15862-up_by_muslem.ettounssi.mp3" },
+            { name: "ص 1-44", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/060-11-44-up_by_muslem.ettounssi.mp3" },
+            { name: "طه 1-54 نادرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/061-11-54-up_by_muslem.ettounssi.mp3" },
+            { name: "غافر 35 - 65 قرآن الفجر - من الحسين الستينات", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/062-135-65--up_by_muslem.ettounssi.mp3" },
+            { name: "غافر 39-68 تلاوة مختلفة من الخمسينات", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/063-139-68-up_by_muslem.ettounssi.mp3" },
+            { name: "فاطر 1-18 من نوادر ابوثائر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/064-11-18-up_by_muslem.ettounssi.mp3" },
+            { name: "لقمان 8-28", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/065-18-28-up_by_muslem.ettounssi.mp3" },
+            { name: "مريم 1 - 34 نادرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/066-11-34-up_by_muslem.ettounssi.mp3" },
+            { name: "مريم 1 - 50 من ليبيا 1962", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/067-11-501962-up_by_muslem.ettounssi.mp3" },
+            { name: "هود 41 - 84 من ليبيا - نسخة اصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/068-141-84--up_by_muslem.ettounssi.mp3" },
+            { name: "هود 6 - 26", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/069-16-26-up_by_muslem.ettounssi.mp3" },
+            { name: "يس 1-83 نسخة اصلية - صوت القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/070-11-83--up_by_muslem.ettounssi.mp3" },
+            { name: "يوسف 1-15", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/071-11-15-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الطور 1-49 والحديد 1-12 من اسيوط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/072-1-11-491-12-up_by_muslem.ettounssi.mp3" },
+            { name: "1 يوسف 1-24 من مسجد الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/073-1-11-24-up_by_muslem.ettounssi.mp3" },
+            { name: "1 ابراهيم 23-52 من ليبيا - نسخة اصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/074-1-123-52--up_by_muslem.ettounssi.mp3" },
+            { name: "1 ال عمران 121-152 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/075-1-1121-152-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الاعراف42-74 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/076-1-142-74-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الانعام 12-45 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/077-1-112-45-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الانفال 1-28 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/078-1-11-28-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الرعد 1 - 32 من ليبيا - النسخة الاصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/079-1-11-32--up_by_muslem.ettounssi.mp3" },
+            { name: "1 الصف 4- 14 من الحسين -نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/080-1-14-14--up_by_muslem.ettounssi.mp3" },
+            { name: "1 القصص 68 - 88 - من اسيوط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/081-1-168-88--up_by_muslem.ettounssi.mp3" },
+            { name: "1 فاطر من الاية 10الى الاية 28 ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/082-1-11028-up_by_muslem.ettounssi.mp3" },
+            { name: "1 فصلت 30-46 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/083-1-130-46-up_by_muslem.ettounssi.mp3" },
+            { name: "1 لقمان 8-34 والسجدة 1-7 من مسجد الحسين 1970", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/084-1-18-341-71970-up_by_muslem.ettounssi.mp3" },
+            { name: "1 يونس 1 - 26 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/085-1-11-26-up_by_muslem.ettounssi.mp3" },
+            { name: "1 يونس 1-17 أصلية من دمشق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/086-1-11-17-up_by_muslem.ettounssi.mp3" },
+            { name: "2 ابراهيم 23- 52 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/087-1-223-52-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الأعراف 42-74 من ليبيا -نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/088-1-242-74--up_by_muslem.ettounssi.mp3" },
+            { name: "2 الانعام 12 - 45 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/089-1-212-45-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الرعد 1-32 من ليبيا- نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/090-1-21-32--up_by_muslem.ettounssi.mp3" },
+            { name: "2 الزمر 1-31 من ليبيا - نسخة انقى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/091-1-21-31--up_by_muslem.ettounssi.mp3" },
+            { name: "2 الصف 4 - 14 جامع الحسين -نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/092-1-24-14--up_by_muslem.ettounssi.mp3" },
+            { name: "2 الطور كاملة والحديد من أولها الى الاية 12 أسيوط تلاوة 1", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/093-1-2121-up_by_muslem.ettounssi.mp3" },
+            { name: "2 القصص 68 - 88 من اسيوط بمصر - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/094-1-268-88--up_by_muslem.ettounssi.mp3" },
+            { name: "2 فصلت 30-46 من الاقصى مع صدا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/095-1-230-46-up_by_muslem.ettounssi.mp3" },
+            { name: "2 لقمان 8-34 والسجدة 1-7 من مسجد الحسين وهي أخر تسجيل للشيخ 1970", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/096-1-28-341-71970-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يوسف 1- 24 من مسجد الحسين - نسخة صدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/097-1-21-24--up_by_muslem.ettounssi.mp3" },
+            { name: "2 يونس 1- 17 صدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/098-1-21-17-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يونس 1- 26 من ليبيا- نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/099-1-21-26--up_by_muslem.ettounssi.mp3" },
+            { name: "3 الطور 1- 49 والحديد 1- 12 اسيوط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/100-1-31-491-12-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الرعد 1 - 32 من ليبيا - النسخة الاصلية - نسخة صدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/101-1-31-32---up_by_muslem.ettounssi.mp3" },
+            { name: "3 القصص 68 - 88 من اسيوط - نسخة صدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/102-1-368-88--up_by_muslem.ettounssi.mp3" },
+            { name: "0 الشعراء 69 - 89 الطارق والفجر - الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/103-1069-89--up_by_muslem.ettounssi.mp3" },
+            { name: "0 ال عمران 174-187 تلاوة ناقصة في اولها واخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/104-10174-187-up_by_muslem.ettounssi.mp3" },
+            { name: "0 الانفطار 6-19 الضحى الشرح التين والعلق - من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/105-106-19--up_by_muslem.ettounssi.mp3" },
+            { name: "0 البقرة 158-177", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/106-10158-177-up_by_muslem.ettounssi.mp3" },
+            { name: "0 القصص من الاية 68 الى الاية 85 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/107-106885-up_by_muslem.ettounssi.mp3" },
+            { name: "0 النحل 115 - 128 من تلاوات ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/108-10115-128-up_by_muslem.ettounssi.mp3" },
+            { name: "0 النساء 135-156 ناقصة آخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/109-10135-156-up_by_muslem.ettounssi.mp3" },
+            { name: "0 النساء 40-43", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/110-1040-43-up_by_muslem.ettounssi.mp3" },
+            { name: "0-1 الحشر 18-24 الطارق الفجر البلد - ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/111-10-118-24--up_by_muslem.ettounssi.mp3" },
+            { name: "0-1 الروم من الاية 17 الى الاية 36 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/112-10-11736-up_by_muslem.ettounssi.mp3" },
+            { name: "0-1 المؤمنون 1- 22 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/113-10-11-22-up_by_muslem.ettounssi.mp3" },
+            { name: "0-2 الروم 17 - 36 الاقصى رائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/114-10-217-36-up_by_muslem.ettounssi.mp3" },
+            { name: "0-2 الحشر 18-24 الطارق الفجر البلد - من ليبيا -نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/115-10-218-24---up_by_muslem.ettounssi.mp3" },
+            { name: "0-2 المؤمنون 1-22 الاقصى- نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/116-10-21-22--up_by_muslem.ettounssi.mp3" },
+            { name: "01 الرعد 19-40", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/117-10119-40-up_by_muslem.ettounssi.mp3" },
+            { name: "02 الرعد 35 - ابراهيم 11", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/118-10235-11-up_by_muslem.ettounssi.mp3" },
+            { name: "03 ابراهيم 10 - 30", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/119-10310-30-up_by_muslem.ettounssi.mp3" },
+            { name: "04 ابراهيم 28 - 52", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/120-10428-52-up_by_muslem.ettounssi.mp3" },
+            { name: "05 الحجر 1 - 53", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/121-1051-53-up_by_muslem.ettounssi.mp3" },
+            { name: "06 الحجر 49 - 99 نهاية السورة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/122-10649-99-up_by_muslem.ettounssi.mp3" },
+            { name: "07 النحل 1-32", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/123-1071-32-up_by_muslem.ettounssi.mp3" },
+            { name: "08 النحل 30 - 55", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/124-10830-55-up_by_muslem.ettounssi.mp3" },
+            { name: "09 النحل 51 - 74", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/125-10951-74-up_by_muslem.ettounssi.mp3" },
+            { name: "1 ال عمران 180-185", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/126-11180-185-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الحشر من الاية 18 الى آخرها والعلق كاملة - سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/127-1118--up_by_muslem.ettounssi.mp3" },
+            { name: "1 الروم من الاية 17 الى الاية 32 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/128-111732-up_by_muslem.ettounssi.mp3" },
+            { name: "1 الشعراء 78 - 89 الفجر وأول القدر الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/129-1178-89-up_by_muslem.ettounssi.mp3" },
+            { name: "1 القصص 68 - 88 من الاقصى 1957 مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/130-1168-881957-up_by_muslem.ettounssi.mp3" },
+            { name: "1 النحل 115- 128 مقطع 10 دقائق من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/131-11115-12810-up_by_muslem.ettounssi.mp3" },
+            { name: "1 النساء 153-158", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/132-11153-158-up_by_muslem.ettounssi.mp3" },
+            { name: "1 النساء 43-46", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/133-1143-46-up_by_muslem.ettounssi.mp3" },
+            { name: "1-2 الروم 17 - 32 من المسجد الاقصى -نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/134-11-217-32--up_by_muslem.ettounssi.mp3" },
+            { name: "10 النحل 75 - 93", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/135-11075-93-up_by_muslem.ettounssi.mp3" },
+            { name: "11 النحل 90-114", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/136-11190-114-up_by_muslem.ettounssi.mp3" },
+            { name: "12 النحل 111 - الاسراء 2", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/137-112111-2-up_by_muslem.ettounssi.mp3" },
+            { name: "13 الإسراء 1 - 23", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/138-1131-23-up_by_muslem.ettounssi.mp3" },
+            { name: "14 الاسراء 23- 49", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/139-11423-49-up_by_muslem.ettounssi.mp3" },
+            { name: "15 الاسراء 50-79", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/140-11550-79-up_by_muslem.ettounssi.mp3" },
+            { name: "16 الاسراء 70 - 99", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/141-11670-99-up_by_muslem.ettounssi.mp3" },
+            { name: "17 الاسراء 99 - الكهف 18 ناقصة آية ختام التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/142-11799-18-up_by_muslem.ettounssi.mp3" },
+            { name: "18 الكهف من الاية 17 الى الاية 35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/143-1181735-up_by_muslem.ettounssi.mp3" },
+            { name: "19 الكهف 32-49", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/144-11932-49-up_by_muslem.ettounssi.mp3" },
+            { name: "2 ال عمران 185-195 تلاوة خمسينات من مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/145-12185-195-up_by_muslem.ettounssi.mp3" },
+            { name: "2 البقرة 189-202", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/146-12189-202-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الروم من الاية 17 الى الاية 40 الكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/147-1217401966-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الشعراء 181 - 220 - الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/148-12181-220--up_by_muslem.ettounssi.mp3" },
+            { name: "2 القصص 68 - 88 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/149-1268-88-up_by_muslem.ettounssi.mp3" },
+            { name: "2 النساء 148-149", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/150-12148-149-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 الحشر من الاية 18 الى آخرها والطارق والفجر والفاتحة وأول البقرة الجامع الأموي - سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/151-12-118--up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 المؤمنون 84 - 116 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/152-12-184-116-up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الحشر الطارق الفجر الفاتحة واول البقرة - الجامع الاموي - سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/153-12-2---up_by_muslem.ettounssi.mp3" },
+            { name: "22 الكهف 99 - مريم 31", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/154-12299-31-up_by_muslem.ettounssi.mp3" },
+            { name: "23 مريم 22 - 62", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/155-12322-62-up_by_muslem.ettounssi.mp3" },
+            { name: "24 مريم 59 - طه 8", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/156-12459-8-up_by_muslem.ettounssi.mp3" },
+            { name: "25 طه 1-59", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/157-1251-59-up_by_muslem.ettounssi.mp3" },
+            { name: "26 طه 55 - 89", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/158-12655-89-up_by_muslem.ettounssi.mp3" },
+            { name: "27 طه 83 - 122", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/159-12783-122-up_by_muslem.ettounssi.mp3" },
+            { name: "28 طه 111 - الانبياء 16", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/160-128111-16-up_by_muslem.ettounssi.mp3" },
+            { name: "29 الانبياء 1-35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/161-1291-35-up_by_muslem.ettounssi.mp3" },
+            { name: "3 البقرة 203 - 220", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/162-13203-220-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الشعراء 181 - نهاية السورة من القصر الجمهوري بالعراق 1965", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/163-13181-1965-up_by_muslem.ettounssi.mp3" },
+            { name: "3 القصص 76 - 88 في 22-1-1965 من العراق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/164-1376-8822-1-1965-up_by_muslem.ettounssi.mp3" },
+            { name: "3 المائدة 4 - 5", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/165-134-5-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 ال عمران 189-200 من الاردن", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/166-13-1189-200-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الحشر 18 الى آخرها و الفجر و العلق و التكاثر لالا مصطفى باشا بدمشق 1958", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/167-13-1181958-up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 آل عمران 189-200 من الاردن -نسخة منقحة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/168-13-2189-200--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الحشر 18 الى آخرها و الفجر و العلق و التكاثر لالا مصطفى باشا بدمشق 1958", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/169-13-2181958-up_by_muslem.ettounssi.mp3" },
+            { name: "30 الأنبياء 29 - 67", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/170-13029-67-up_by_muslem.ettounssi.mp3" },
+            { name: "31 الانبياء 51- 94(2)", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/171-13151-942-up_by_muslem.ettounssi.mp3" },
+            { name: "32 الانبياء 83 - الحج 4", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/172-13283-4-up_by_muslem.ettounssi.mp3" },
+            { name: "33 الحج 1-24", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/173-1331-24-up_by_muslem.ettounssi.mp3" },
+            { name: "34 الحج 19 - 40", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/174-13419-40-up_by_muslem.ettounssi.mp3" },
+            { name: "35 الحج 38- 60", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/175-13538-60-up_by_muslem.ettounssi.mp3" },
+            { name: "36 الحج 60 - 78", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/176-13660-78-up_by_muslem.ettounssi.mp3" },
+            { name: "37 المؤمنون 1 - 35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/177-1371-35-up_by_muslem.ettounssi.mp3" },
+            { name: "39 المؤمنون 75 - نهاية السورة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/178-13975--up_by_muslem.ettounssi.mp3" },
+            { name: "4 ال عمران 186-200 من تلاوات سوريا الرائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/179-14186-200-up_by_muslem.ettounssi.mp3" },
+            { name: "4 البقرة 219 -233", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/180-14219-233-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الحشر 18-24 العلق التكاثر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/181-1418-24-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الشعراء 78 - 89 من جلسة خاصة بالعراق 1965", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/182-1478-891965-up_by_muslem.ettounssi.mp3" },
+            { name: "4 المؤمنون 84-98 ناقصة في آخرها من تلاوات سوريا او الكويت(2)", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/183-1484-982-up_by_muslem.ettounssi.mp3" },
+            { name: "4+المائدة++27+-33", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/184-1427-33-uP_bY_mUSLEm.eTTounssi.mp3" },
+            { name: "4-1 القصص من الاية 68 الى الاية 85", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/185-14-16885-up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 القصص 68-85 - نسخة اصلية رائعة ناقصة اخر الايات - الكويت", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/186-14-268-85---up_by_muslem.ettounssi.mp3" },
+            { name: "4-3 القصص 68 - 88 من المسجد الكبير بالكويت 1966 نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/187-14-368-881966-up_by_muslem.ettounssi.mp3" },
+            { name: "4-4 القصص 68 -88 من الكويت 1966- نسخة كاملة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/188-14-468-881966--up_by_muslem.ettounssi.mp3" },
+            { name: "40 النور 1 - 26", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/189-1401-26-up_by_muslem.ettounssi.mp3" },
+            { name: "41 النور 21 - 37", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/190-14121-37-up_by_muslem.ettounssi.mp3" },
+            { name: "44 الفرقان 1 - 33", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/191-1441-33-up_by_muslem.ettounssi.mp3" },
+            { name: "45 الفرقان 21 - 59", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/192-14521-59-up_by_muslem.ettounssi.mp3" },
+            { name: "46 الفرقان 53 - الشعراء 21", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/193-14653-21-up_by_muslem.ettounssi.mp3" },
+            { name: "47 الشعراء 1 - 68", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/194-1471-68-up_by_muslem.ettounssi.mp3" },
+            { name: "48 الشعراء 52 - 109", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/195-14852-109-up_by_muslem.ettounssi.mp3" },
+            { name: "49 الشعراء 111- 183 - تنقصها آية ختام التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/196-149111-183--up_by_muslem.ettounssi.mp3" },
+            { name: "5 البقرة 233 - 248", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/197-15233-248-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الحشر 18-24 الفجر والفاتحة واوائل وخواتيم البقرة - الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/198-1518-24--up_by_muslem.ettounssi.mp3" },
+            { name: "5 المائدة 51 - 52", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/199-1551-52-up_by_muslem.ettounssi.mp3" },
+            { name: "50 الشعراء 176 - النمل 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/200-150176-6-up_by_muslem.ettounssi.mp3" },
+            { name: "51 النمل 1 - 39", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/201-1511-39-up_by_muslem.ettounssi.mp3" },
+            { name: "52 النمل 27 - 59", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/202-15227-59-up_by_muslem.ettounssi.mp3" },
+            { name: "54 النمل من الاية 82 الى القصص الاية 16", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/203-1548216-up_by_muslem.ettounssi.mp3" },
+            { name: "56 القصص 29 -56", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/204-15629-56-up_by_muslem.ettounssi.mp3" },
+            { name: "58 القصص 67 - العنكبوت 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/205-15867-6-up_by_muslem.ettounssi.mp3" },
+            { name: "59 العنكبوت 1-29", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/206-1591-29-up_by_muslem.ettounssi.mp3" },
+            { name: "6 البقرة 243 - 256", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/207-16243-256-up_by_muslem.ettounssi.mp3" },
+            { name: "62 الروم 1 - 37", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/211-1621-37-up_by_muslem.ettounssi.mp3" },
+            { name: "63 الروم 31 - 54", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/212-16331-54-up_by_muslem.ettounssi.mp3" },
+            { name: "64 الروم 54 - لقمان 26", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/213-16454-26-up_by_muslem.ettounssi.mp3" },
+            { name: "66 السجدة 1-30 مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/214-1661-30-up_by_muslem.ettounssi.mp3" },
+            { name: "67 الاحزاب 1 - 25", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/215-1671-25-up_by_muslem.ettounssi.mp3" },
+            { name: "68 الاحزاب 18 - 34", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/216-16818-34-up_by_muslem.ettounssi.mp3" },
+            { name: "69 الاحزاب 31-51", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/217-16931-51-up_by_muslem.ettounssi.mp3" },
+            { name: "7 البقرة 253 - 263", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/218-17253-263-up_by_muslem.ettounssi.mp3" },
+            { name: "7 المائدة 82-85", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/219-1782-85-up_by_muslem.ettounssi.mp3" },
+            { name: "7-1 الحشر 18-24 العلق الفاتحة اوائل وخواتيم البقرة -كويت 1966- نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/220-17-118-24-1966--up_by_muslem.ettounssi.mp3" },
+            { name: "7-2 الحشر من الاية 18 الى آخرها والعلق والفاتحة اوائل وخواتيم البقرة - روائع الكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/221-17-218-1966-up_by_muslem.ettounssi.mp3" },
+            { name: "7-3 الحشر من الاية 18 الى آخرها والعلق والفاتحة والبقرة من أولها وآخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/222-17-318-up_by_muslem.ettounssi.mp3" },
+            { name: "7-4 الحشر العلق الفاتحة اوائل البقرة -ناقصة اخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/223-17-4---up_by_muslem.ettounssi.mp3" },
+            { name: "71 الاحزاب 60 - سبأ 13", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/224-17160-13-up_by_muslem.ettounssi.mp3" },
+            { name: "73 سبأ 24 - 54", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/225-17324-54-up_by_muslem.ettounssi.mp3" },
+            { name: "74 سبأ 46 - فاطر 22", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/226-17446-22-up_by_muslem.ettounssi.mp3" },
+            { name: "79 الصافات 22- 108 ناقصة أية الختام-مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/227-17922-108--up_by_muslem.ettounssi.mp3" },
+            { name: "8 الانعام 12-16", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/228-1812-16-up_by_muslem.ettounssi.mp3" },
+            { name: "8 البقرة 263 - 281", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/229-18263-281-up_by_muslem.ettounssi.mp3" },
+            { name: "81 الصافات 149- ص 23 - ناقص أخرها- مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/230-181149-23---up_by_muslem.ettounssi.mp3" },
+            { name: "82 ص 21 - 61", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/231-18221-61-up_by_muslem.ettounssi.mp3" },
+            { name: "83 ص 62 - الزمر 8 ناقص بداية التلاوة - مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/232-18362-8--up_by_muslem.ettounssi.mp3" },
+            { name: "84 الزمر 8 - 36", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/233-1848-36-up_by_muslem.ettounssi.mp3" },
+            { name: "85 الزمر 32 - 66", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/234-18532-66-up_by_muslem.ettounssi.mp3" },
+            { name: "86 الزمر 53 - غافر 3", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/235-18653-3-up_by_muslem.ettounssi.mp3" },
+            { name: "87 غافر 1- 25", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/236-1871-25-up_by_muslem.ettounssi.mp3" },
+            { name: "88 غافر 21 - 48", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/237-18821-48-up_by_muslem.ettounssi.mp3" },
+            { name: "89 غافر 39-68", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/238-18939-68-up_by_muslem.ettounssi.mp3" },
+            { name: "9 الانعام 42-47", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/239-1942-47-up_by_muslem.ettounssi.mp3" },
+            { name: "9 البقرة 272 - 286", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/240-19272-286-up_by_muslem.ettounssi.mp3" },
+            { name: "90 غافر 66- فصلت 12", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/241-19066-12-up_by_muslem.ettounssi.mp3" },
+            { name: "91 فصلت 1 - 24", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/242-1911-24-up_by_muslem.ettounssi.mp3" },
+            { name: "92 فصلت 25 - 50", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/243-19225-50-up_by_muslem.ettounssi.mp3" },
+            { name: "94 الشورى 13 - 40", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/244-19413-40-up_by_muslem.ettounssi.mp3" },
+            { name: "95 الشورى 27 - 53", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/245-19527-53-up_by_muslem.ettounssi.mp3" },
+            { name: "96 الشورى 51 - الزخرف 35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/246-19651-35-up_by_muslem.ettounssi.mp3" },
+            { name: "97 الزخرف 24 - 64", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/247-19724-64-up_by_muslem.ettounssi.mp3" },
+            { name: "98 الزخرف 57 - الدخان 17", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/248-19857-17-up_by_muslem.ettounssi.mp3" },
+            { name: "99 الدخان 17 - الجاثية 9", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/249-19917-9-up_by_muslem.ettounssi.mp3" },
+            { name: "2 آل عمران 1-34 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/250-21-34-up_by_muslem.ettounssi.mp3" },
+            { name: "2 ألانعام 73 - 103 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/251-273-103-up_by_muslem.ettounssi.mp3" },
+            { name: "2 ابراهيم 23-37 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/252-223-37-up_by_muslem.ettounssi.mp3" },
+            { name: "2 ابراهيم من الاية 31 الى الاية 41 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/253-23141-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الأعراف 88 - 104 ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/254-288-104-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الإنفطار من الاية 6 الى آخرها والطارق والفجر والعلق والقارعة والفاتحة وأول البقرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/255-26-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الاحزاب 1-34 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/256-21-34-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الاحزاب 21-35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/257-221-35-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الاسراء 39 -55 من تلاوات ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/258-239-55-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الانبياء 1-35 - تلاوة مختلفة اخرى ونادرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/259-21-35--up_by_muslem.ettounssi.mp3" },
+            { name: "2 الانعام 13-53", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/260-213-53-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الانفال 1- 24 من اذاعة سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/261-21-24-up_by_muslem.ettounssi.mp3" },
+            { name: "2 البقرة 124 - 168 من السعودية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/262-2124-168-up_by_muslem.ettounssi.mp3" },
+            { name: "2 البقرة 26 - 50", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/263-226-50-up_by_muslem.ettounssi.mp3" },
+            { name: "2 البقرة 183-189 من الاقصى 1964", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/264-2183-1891964-up_by_muslem.ettounssi.mp3" },
+            { name: "2 البقرة 91-93", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/265-291-93-up_by_muslem.ettounssi.mp3" },
+            { name: "2 التوبة 21-36 ناقصة بدايتها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/266-221-36-up_by_muslem.ettounssi.mp3" },
+            { name: "2 التوبة 36-48 من مسجد الحسين او مرزوق الاحمدي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/267-236-48-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الحج 25-37 ناقصة أولها وآخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/268-225-37-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الحديد 7-24 من المسجد الاقصى 1964", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/269-27-241964-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الحشر من الاية 18 الى آخرها والطارق والفجر والعلق والقارعة والفاتحة وأول البقرة مسجلة من عزاء بجوار مسجد السيدة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/270-218-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الذاريات 31 - 58", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/271-231-58-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الرحمن 46-78 الفجر الشمس والتكاثر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/272-246-78-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الرعد 14-18 مقطع 7 دقائق من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/273-214-187-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الروم 17 - 46", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/274-217-46-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الروم 17-44 من الاقصر في مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/275-217-44-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الزخرف 57 - الدخان 17 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/276-257-17-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الزخرف من الاية 67 الى الاية 89- ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/277-26789--up_by_muslem.ettounssi.mp3" },
+            { name: "2 الزمر 32 - 63", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/278-232-63-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الشعراء 69 -89 من الحسين(2)", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/279-269-892-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الشورى 1 - 40 صوت القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/280-21-40-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الصافات 133-166 من تلاوات ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/281-2133-166-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الصف 1-14 من جامع الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/282-21-14-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الصف كاملة والجمعة كاملة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/283-2-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الطور 1-49 والحديد من أولها الى الاية 24 ادفو محافظة اسوان", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/284-21-4924-up_by_muslem.ettounssi.mp3" },
+            { name: "2 العنكبوت 45 - الروم 5 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/285-245-5-up_by_muslem.ettounssi.mp3" },
+            { name: "2 القصص 83 - 88 العلق والقدر - من مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/286-283-88--up_by_muslem.ettounssi.mp3" },
+            { name: "2 المؤمنون 84 -118 والرحمن 1- 9 من الاقصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/287-284-1181-9-up_by_muslem.ettounssi.mp3" },
+            { name: "2 المؤمنون 1-31", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/288-21-31-up_by_muslem.ettounssi.mp3" },
+            { name: "2 المائدة 51-66 مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/289-251-66-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الملك 1- القلم 3 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/290-21-3-up_by_muslem.ettounssi.mp3" },
+            { name: "2 النحل 1-32 من الاقصر مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/291-21-32-up_by_muslem.ettounssi.mp3" },
+            { name: "2 النحل 1-32", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/292-21-32-up_by_muslem.ettounssi.mp3" },
+            { name: "2 النساء 131-147 نسخة مزامير -الشعلان", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/293-2131-147--up_by_muslem.ettounssi.mp3" },
+            { name: "2 النمل 1-30 ناقصة آخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/294-21-30-up_by_muslem.ettounssi.mp3" },
+            { name: "2 النور 21-36 من روائع مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/295-221-36-up_by_muslem.ettounssi.mp3" },
+            { name: "2 الواقعة كاملة وأول الحديد الى الاية 5 -ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/296-25--up_by_muslem.ettounssi.mp3" },
+            { name: "2 طه 1 - 54 تلاوة ثانية مختلفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/297-21-54-up_by_muslem.ettounssi.mp3" },
+            { name: "2 عبس كاملة الى المطففين 1- 10", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/298-21-10-up_by_muslem.ettounssi.mp3" },
+            { name: "2 غافر 49 - 65 جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/299-249-65-up_by_muslem.ettounssi.mp3" },
+            { name: "2 غافر 55-65 من تلاوات مصر - نسخة استاذ خلوق ياسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/300-255-65--up_by_muslem.ettounssi.mp3" },
+            { name: "2 لقمان 8 -34 السجدة 1- 10 نسخة غير نقية من الأقصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/301-28-341-10-up_by_muslem.ettounssi.mp3" },
+            { name: "2 لقمان 8 - 22 من تلاوات ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/302-28-22-up_by_muslem.ettounssi.mp3" },
+            { name: "2 محمد 17-28", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/303-217-28-up_by_muslem.ettounssi.mp3" },
+            { name: "2 مريم 1-44 من فترة الخمسينات- من مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/304-21-44--up_by_muslem.ettounssi.mp3" },
+            { name: "2 هود 6-32 من تلاوات مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/305-26-32-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يس 55 - 83 من تلاوات ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/306-255-83-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يوسف 1- 29 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/307-21-29-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يوسف 1- 31 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/308-21-31-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يونس 1-20", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/309-21-20-up_by_muslem.ettounssi.mp3" },
+            { name: "2 يونس 9-26 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/310-29-26-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 هود 108-123 - يوسف 1-6 من مسجد الكبير الكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/311-2-1108-123-1-61966-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 ال عمران 169-194 من ليبيا - نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/312-2-1169-194--up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 الاسراء 66-96 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/313-2-166-96-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 الانفال 1-30 من ليبيا 1968", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/314-2-11-301968-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 الحجرات 13-18 و ق 1-22 من الاقصى 1964", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/315-2-113-181-221964-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 الرعد 19-31 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/316-2-119-31-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 القصص 68-88 والعلق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/317-2-168-88-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 النساء 24-40", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/318-2-124-40-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 الواقعة 1 - الحديد 6 نسخة اصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/319-2-11-6-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 فاطر 1-28", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/320-2-11-28-up_by_muslem.ettounssi.mp3" },
+            { name: "2-1 مريم 1-36 من الاقصى -نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/321-2-11-36--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 النساء 24-35 ناقصة آخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/322-2-224-35-up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الواقعة 1 - الحديد 6 نسخة مختصرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/323-2-21-6-up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 ال عمران 169-194 من ليبيا - نسخة أخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/324-2-2169-194--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الاسراء 66-96 من ليبيا - نسخة نقية اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/325-2-266-96--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الانفال1-30 ليبيا 1968- نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/326-2-21-301968--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الحجرات 13-18 و ق 1-22 من الاقصى - نسخة اخرى فريدة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/327-2-213-181-22--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الحديد من الاية 7 الى الاية 24مع مقدمة المذيع -الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/328-2-2724--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الرعد من الاية 19 الى الاية 31 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/329-2-21931-up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 القصص 68-88 والعلق - نسخة اخرى صدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/330-2-268-88--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 الواقعة الحديد من ليبيا - نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/331-2-2--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 مريم 1-36 من الاقصى- نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/332-2-21-36--up_by_muslem.ettounssi.mp3" },
+            { name: "2-2 هود من الاية 108 ويوسف 1-6 المسجد الكبير 1 -1 - 1966 نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/333-2-21081-61-1-1966-up_by_muslem.ettounssi.mp3" },
+            { name: "2-3 هود من الاية 108 ويوسف 1-6 المسجد الكبير 1 -1 - 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/334-2-31081-61-1-1966-up_by_muslem.ettounssi.mp3" },
+            { name: "20 الانعام 71-73", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/335-2071-73-up_by_muslem.ettounssi.mp3" },
+            { name: "20 البقرة 283- 286 و آل عمران 1- 18", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/336-20283-2861-18-up_by_muslem.ettounssi.mp3" },
+            { name: "200 الجاثية 12 - الاحقاف 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/337-20012-6-up_by_muslem.ettounssi.mp3" },
+            { name: "201 الاحقاف 1 - 22", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/338-2011-22-up_by_muslem.ettounssi.mp3" },
+            { name: "202 الاحقاف 23 - محمد 11 تنقصها اية الختام- مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/339-20223-11--up_by_muslem.ettounssi.mp3" },
+            { name: "203 محمد 11- 38 - مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/340-20311-38--up_by_muslem.ettounssi.mp3" },
+            { name: "204 محمد 33 - الفتح 17", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/341-20433-17-up_by_muslem.ettounssi.mp3" },
+            { name: "205 الفتح 18 - الحجرات 8", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/342-20518-8-up_by_muslem.ettounssi.mp3" },
+            { name: "206 الحجرات 1-18 وق 1- 4", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/343-2061-181-4-up_by_muslem.ettounssi.mp3" },
+            { name: "207 الحجرات 14 - ق 1 - 40", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/344-20714-1-40-up_by_muslem.ettounssi.mp3" },
+            { name: "21 آل عمران 15 - 36", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/345-2115-36-up_by_muslem.ettounssi.mp3" },
+            { name: "21 الانعام 130-134", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/346-21130-134-up_by_muslem.ettounssi.mp3" },
+            { name: "210 الطور 24 - النجم 41", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/347-21024-41-up_by_muslem.ettounssi.mp3" },
+            { name: "211 النجم 1 - القمر 12", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/348-2111-12-up_by_muslem.ettounssi.mp3" },
+            { name: "212 القمر 9 - الرحمن 22", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/349-2129-22-up_by_muslem.ettounssi.mp3" },
+            { name: "214 الواقعة 1 - الحديد 3", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/350-2141-3-up_by_muslem.ettounssi.mp3" },
+            { name: "217 المجادلة 1- 21", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/351-2171-21-up_by_muslem.ettounssi.mp3" },
+            { name: "218 المجادلة 14 - الحشر 13", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/352-21814-13-up_by_muslem.ettounssi.mp3" },
+            { name: "219 الحشر 11- الممتحنة 5 - نقص بداية التلاوة - مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/353-21911-5---up_by_muslem.ettounssi.mp3" },
+            { name: "22 آل عمران 33 - 54", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/354-2233-54-up_by_muslem.ettounssi.mp3" },
+            { name: "22 الاعراف 65-72", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/355-2265-72-up_by_muslem.ettounssi.mp3" },
+            { name: "220 الممتحنة 7 - الصف 14", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/356-2207-14-up_by_muslem.ettounssi.mp3" },
+            { name: "222 المنافقون 4 - التغابن 18", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/357-2224-18-up_by_muslem.ettounssi.mp3" },
+            { name: "224 التحريم 1- الملك 13", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/358-2241-13-up_by_muslem.ettounssi.mp3" },
+            { name: "225 الملك 1-30 و القلم 1-4", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/359-2251-301-4-up_by_muslem.ettounssi.mp3" },
+            { name: "228 المعارج 19 - الجن 3", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/360-22819-3-up_by_muslem.ettounssi.mp3" },
+            { name: "229 الجن 1 - المزمل 20", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/361-2291-20-up_by_muslem.ettounssi.mp3" },
+            { name: "23 آل عمران 52 - 77", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/362-2352-77-up_by_muslem.ettounssi.mp3" },
+            { name: "23 الجمعة 1-5", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/363-231-5-up_by_muslem.ettounssi.mp3" },
+            { name: "230 المزمل 20 - القيامة 23", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/364-23020-23-up_by_muslem.ettounssi.mp3" },
+            { name: "234 عبس 1 - المطففين 10", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/365-2341-10-up_by_muslem.ettounssi.mp3" },
+            { name: "235 المطففين 1 - نهاية البروج", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/366-2351--up_by_muslem.ettounssi.mp3" },
+            { name: "238 البلد كاملة الى العلق الاية 14", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/367-23814-up_by_muslem.ettounssi.mp3" },
+            { name: "239 الشرح من أولها الى التكاثر الاية 8", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/368-2398-up_by_muslem.ettounssi.mp3" },
+            { name: "24 آل عمران 75 - 97", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/369-2475-97-up_by_muslem.ettounssi.mp3" },
+            { name: "24 الجمعة 6-11", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/370-246-11-up_by_muslem.ettounssi.mp3" },
+            { name: "240 التكاثر - نهاية الناس - التلاوة الاصلية من سورة العاديات مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/371-240---up_by_muslem.ettounssi.mp3" },
+            { name: "25 آل عمران 93 - 117", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/372-2593-117-up_by_muslem.ettounssi.mp3" },
+            { name: "26 ال عمران 115-134 ناقص اول التلاوة وأخرها - مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/373-26115-134--up_by_muslem.ettounssi.mp3" },
+            { name: "27 آل عمران 133 - 153", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/374-27133-153-up_by_muslem.ettounssi.mp3" },
+            { name: "28 ال عمران 153-173 ناقص اول التلاوة وأخرها-مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/375-28153-173--up_by_muslem.ettounssi.mp3" },
+            { name: "29 آل عمران 171 - 194", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/376-29171-194-up_by_muslem.ettounssi.mp3" },
+            { name: "3 ابراهيم 31-52 من اذاعة سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/377-331-52-up_by_muslem.ettounssi.mp3" },
+            { name: "3 ال عمران 169-198 من ليبيا - نسخة مزامير النادرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/378-3169-198--up_by_muslem.ettounssi.mp3" },
+            { name: "3 ال عمران 37-41", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/379-337-41-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الأحزاب 21-32 جزء من تلاوة نادرة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/380-321-32-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الأنفال 1- 17 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/381-31-17-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الاسراء 50 - 81", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/382-350-81-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الاسراء 70 - 87 الاموى 1958", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/383-370-871958-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الاعراف 88-128", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/384-388-128-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الانعام 41-53", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/385-341-53-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الانفال 1- 34", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/386-31-34-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الانفطار 6-19 الفجر العلق القارعة الفاتحة اوائل وخواتيم البقرة - اسوان بمصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/387-36-19--up_by_muslem.ettounssi.mp3" },
+            { name: "3 البقرة 145 - 148", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/388-3145-148-up_by_muslem.ettounssi.mp3" },
+            { name: "3 البقرة 177-183", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/389-3177-183-up_by_muslem.ettounssi.mp3" },
+            { name: "3 التوبة 38-41 فى مسجد الزمالك بالقاهرة - مشوشة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/390-338-41--up_by_muslem.ettounssi.mp3" },
+            { name: "3 التوبة 38-56 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/391-338-56-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الحج 34 - 45 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/392-334-45-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الحجرات 13-18 و ق 1-11 من الكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/393-313-181-111966-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الحديد 7- نهاية السورة من اسيوط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/394-37--up_by_muslem.ettounssi.mp3" },
+            { name: "3 الحشر 18-24 الطارق الفجر البلد العلق القارعة الفاتحة اوائل البقرة - النسخة الكاملة- اسيوط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/395-318-24---up_by_muslem.ettounssi.mp3" },
+            { name: "3 الرعد 19-35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/396-319-35-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الزمر 53 -75 نهاية السورة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/397-353-75-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الصف 1 - الجمعة 11", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/398-31-11-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الصف 1-14 الفاتحة واوائل البقرة - من جامع الحسين 1968", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/399-31-14-1968-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الطور 1- نهاية السورة - من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/400-31---up_by_muslem.ettounssi.mp3" },
+            { name: "3 الفتح 1-24 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/401-31-24-up_by_muslem.ettounssi.mp3" },
+            { name: "3 القلم 29-50 من النوادر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/402-329-50-up_by_muslem.ettounssi.mp3" },
+            { name: "3 المؤمنون 52-74 ناقص آخر التلاوة - جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/403-352-74--up_by_muslem.ettounssi.mp3" },
+            { name: "3 المؤمنون 84- 118 من أسيوط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/404-384-118-up_by_muslem.ettounssi.mp3" },
+            { name: "3 النحل 1-35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/405-31-35-up_by_muslem.ettounssi.mp3" },
+            { name: "3 النساء 29-43 - دمشق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/406-329-43--up_by_muslem.ettounssi.mp3" },
+            { name: "3 النور 21-36 تلاوة مختلفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/407-321-36-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الواقعة 58 - الحديد 7 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/408-358-7-up_by_muslem.ettounssi.mp3" },
+            { name: "3 الواقعة 58-96 والحديد 1-6 العلق والفاتحة واول البقرة - حلب بسوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/409-358-961-6--up_by_muslem.ettounssi.mp3" },
+            { name: "3 طه 59-94 تلاوة ناقصة اية البداية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/410-359-94-up_by_muslem.ettounssi.mp3" },
+            { name: "3 عبس التكوير الانفطار", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/411-3-up_by_muslem.ettounssi.mp3" },
+            { name: "3 غافر 53-68", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/412-353-68-up_by_muslem.ettounssi.mp3" },
+            { name: "3 فاطر 28-41 جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/413-328-41-up_by_muslem.ettounssi.mp3" },
+            { name: "3 لقمان 8-34 والسجدة 1-11 من اسوان", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/414-38-341-11-up_by_muslem.ettounssi.mp3" },
+            { name: "3 هود 24- 47", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/415-324-47-up_by_muslem.ettounssi.mp3" },
+            { name: "3 يوسف 1- 34", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/416-31-34-up_by_muslem.ettounssi.mp3" },
+            { name: "3 يوسف 1- 18 من ليبيا- ناقصة اخر التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/417-31-18--up_by_muslem.ettounssi.mp3" },
+            { name: "3 يونس 11-27 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/418-311-27-up_by_muslem.ettounssi.mp3" },
+            { name: "3 يونس من الاية 3 الى الاية 17 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/419-3317-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 ابراهيم من الاية 23 الى الاية 41 جامع 14 رمضان بغداد عام 1965م", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/420-3-12341141965-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الاحزاب 21- 34 الاقصى 1964", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/421-3-121-341964-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الانبياء 1 - 41", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/422-3-11-41-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الرعد 20-31 من السوق الكبير بالكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/423-3-120-311966-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الروم 17 -54 من اسيوط - نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/424-3-117-54--up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الزحرف 68-89 والدخان 1- 59 - من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/425-3-168-891-59--up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الشعراء 52 -89 الفجر الفاتحة اول البقرة مسجد الحسين(3)", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/426-3-152-893-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 الطور 29 -49 والنجم 1-18 بمناسبة الاسراء والمعراج مصر الستينات", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/427-3-129-491-18-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 القصص 68 -88 من مسجد الحسين -مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/428-3-168-88--up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 النحل 51 -81 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/429-3-151-81-up_by_muslem.ettounssi.mp3" },
+            { name: "3-1 غافر 39-68 من ليبيا - نسخة مزامير نقية جدا بصدا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/430-3-139-68--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الاحزاب 1-34 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/431-3-21-34-up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الانبياء 1-41 بصدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/432-3-21-41-up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الانفال 1-17 من الاقصى - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/433-3-21-17--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الرعد من الاية 20 الى الاية31 الجامع الكبير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/434-3-22031-up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الروم 17 - 54 من اسيوط - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/435-3-217-54--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الزحرف 68 -89 والدخان 1- 59 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/436-3-268-891-59-up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الشعراء 52 - 89 الفجر الفاتحة اوائل البقرة - مسجد الحسين - نسخة رائعة(2)", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/437-3-252-89--2-up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الطور 29 - النجم 18 بمناسبة الاسراء -مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/438-3-229-18--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 الواقعة 58-96 الحديد 1-6 العلق والفاتحة واول البقرة -حلب سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/439-3-258-961-6--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2 غافر 39-68 من ليبيا - نسخة نقية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/440-3-239-68--up_by_muslem.ettounssi.mp3" },
+            { name: "3-2+القصص+68+-+88+من+مسجد+الحسين+-+نسخة+رائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/441-3-268-88--uP_bY_mUSLEm.eTTounssi.mp3" },
+            { name: "3-3 الرعد 20 -31 الجامع الكبير من الكويت", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/442-3-320-31-up_by_muslem.ettounssi.mp3" },
+            { name: "3-3 الشعراء 52-89 الفجر الفاتحة واوائل البقرة -مسجد الحسين 1962 نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/443-3-352-89-1962-up_by_muslem.ettounssi.mp3" },
+            { name: "30 آل عمران 186 - النساء 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/444-30186-6-up_by_muslem.ettounssi.mp3" },
+            { name: "33 النساء 24 - 42", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/445-3324-42-up_by_muslem.ettounssi.mp3" },
+            { name: "34 النساء 36 - 58", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/446-3436-58-up_by_muslem.ettounssi.mp3" },
+            { name: "35 النساء 58 - 77", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/447-3558-77-up_by_muslem.ettounssi.mp3" },
+            { name: "36 النساء 74-87", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/448-3674-87-up_by_muslem.ettounssi.mp3" },
+            { name: "39 النساء 114 - 135", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/449-39114-135-up_by_muslem.ettounssi.mp3" },
+            { name: "4 غافر 39 - 68 من ليبيا - تلاوة مختلفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/450-439-68--up_by_muslem.ettounssi.mp3" },
+            { name: "4 ابراهيم 31-52 تلاوة مختلفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/451-431-52-up_by_muslem.ettounssi.mp3" },
+            { name: "4 ال عمران 52-74", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/452-452-74-up_by_muslem.ettounssi.mp3" },
+            { name: "4 ال عمران من الاية 95 الى الاية 104 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/453-495104-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الأعراف 103 - 130 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/454-4103-130-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الإنفطار 6 -19 و الطارق و الفجر و الفاتحة و البقرة الأموي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/455-46-19-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الاسراء 66- 85 من دمشق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/456-466-85-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الانبياء 51- نهاية السورة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/457-451--up_by_muslem.ettounssi.mp3" },
+            { name: "4 الانعام 59 - 81 من اذاعة دمشق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/458-459-81-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الانفال 45 - 66 من اذاعة ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/459-445-66-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الانفطار الطارق الفجر الفاتحة وأول البقرة - ناقصة من أولها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/460-4--up_by_muslem.ettounssi.mp3" },
+            { name: "4 البقرة 189 - 210", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/461-4189-210-up_by_muslem.ettounssi.mp3" },
+            { name: "4 البقرة 60 - 82", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/462-460-82-up_by_muslem.ettounssi.mp3" },
+            { name: "4 البقرة 189-192", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/463-4189-192-up_by_muslem.ettounssi.mp3" },
+            { name: "4 التوبة 25 - 41 من ليبيا- ناقص اخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/464-425-41--up_by_muslem.ettounssi.mp3" },
+            { name: "4 التوبة 53-69 ناقصة بدايتها وآية الختام", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/465-453-69-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الحاقة 18-54 والمعارج ونوح 1-4 راديو سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/466-418-541-4-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الحج 23-40 الفجر العلق الكوثر من صوت القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/467-423-40-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الحديد 1- 12 من اذاعة لندن", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/468-41-12-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الحشر 18-24 الطارق الفجرالبلد القارعة الفاتحة اوائل البقرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/469-418-24-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الصف 1 - الجمعة 11 تلاوة ثانية مختلفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/470-41-11-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الصف الفاتحة اوائل البقرة - بحضور الرئيس المصري والعراقي 1965- من الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/471-4-1965--up_by_muslem.ettounssi.mp3" },
+            { name: "4 الطور 1-49 و النجم 1 - 18", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/472-41-491-18-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الفتح 1- الحجرات 8 - صوت القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/473-41-8--up_by_muslem.ettounssi.mp3" },
+            { name: "4 القصص 83 - 88 والعلق - من الحسين", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/474-483-88--up_by_muslem.ettounssi.mp3" },
+            { name: "4 المؤمنون 84-118 التلاوة الاولى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/475-484-118-up_by_muslem.ettounssi.mp3" },
+            { name: "4 المؤمنون 84-118 والرحمن 1-9 من ادفو", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/476-484-1181-9-up_by_muslem.ettounssi.mp3" },
+            { name: "4 النحل 51-82 من ليبيا- نسخة مزامير الاصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/478-451-82--up_by_muslem.ettounssi.mp3" },
+            { name: "4 النحل 6-32 -ناقص بداية ونهاية التلاوة - تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/479-46-32---up_by_muslem.ettounssi.mp3" },
+            { name: "4 النساء 58-70", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/480-458-70-up_by_muslem.ettounssi.mp3" },
+            { name: "4 الواقعة 58-96 والحديد 1-5 - سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/481-458-961-5--up_by_muslem.ettounssi.mp3" },
+            { name: "4 فصلت 30-51 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/482-430-51-up_by_muslem.ettounssi.mp3" },
+            { name: "4 لقمان من الاية 8 الى الاية 30 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/483-4830-up_by_muslem.ettounssi.mp3" },
+            { name: "4 هود 41-61", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/484-441-61-up_by_muslem.ettounssi.mp3" },
+            { name: "4 يوسف 16-30", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/485-416-30-up_by_muslem.ettounssi.mp3" },
+            { name: "4 يونس 18 - 26", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/486-418-26-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 الاسراء 1 - 14 من المسجد الأقصي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/487-4-11-14-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 الحج 1-40 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/488-4-11-40-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 الروم 17-45 من أدفو", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/489-4-117-45-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 الزخرف 68 - 89 والدخان 1 -8 والقدر من الكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/490-4-168-891-81966-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 الشعراء من الاية 69 الى الاية 90 والفجر مسجد سلامة الراضى 1956", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/491-4-169901956-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 الطور 17-49 الحديد 1-6 من مسجد باب مصلى بسوريا 1957", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/492-4-117-491-61957-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 ق 16-45 والرحمن 1-17 في 16-1-66 من الكويت", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/493-4-116-451-1716-1-66-up_by_muslem.ettounssi.mp3" },
+            { name: "4-1 يوسف 1-26 من مسجد لالا مصطفى باشا 1958 نسخة اصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/494-4-11-261958-up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 الاسراء 1-14 من المسجد الاقصى- نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/495-4-21-14--up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 الحج 1-40 من ليبيا - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/496-4-21-40--up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 الروم 17 - 45 من ادفو - نسخة جديدة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/497-4-217-45--up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 الزخرف من 68 الى آخرها والدخان 1- 8 والقدر -كويت", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/498-4-2681-8--up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 الشعراء 69 -90 والفجر - من مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/499-4-269-90--up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 الطور17-49 و الحديد 1-6 -من باب مصلي بسوريا - نسخة مختصرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/500-4-217-491-6---up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 ق 16 -45 و الرحمن1- 14 من الكويت 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/501-4-216-451-141966-up_by_muslem.ettounssi.mp3" },
+            { name: "4-2 يوسف 1-26 من لالامصطفى باشا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/502-4-21-26-up_by_muslem.ettounssi.mp3" },
+            { name: "4-3 ق من الاية 16 الى آخرها والرحمن من أولها الى الاية 14", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/503-4-31614-up_by_muslem.ettounssi.mp3" },
+            { name: "40 النساء 135- 152", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/504-40135-152-up_by_muslem.ettounssi.mp3" },
+            { name: "41 النساء 148 - 170", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/505-41148-170-up_by_muslem.ettounssi.mp3" },
+            { name: "42 النساء 163 - المائدة 1", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/506-42163-1-up_by_muslem.ettounssi.mp3" },
+            { name: "43 المائدة 1 - 11", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/507-431-11-up_by_muslem.ettounssi.mp3" },
+            { name: "44 المائدة 12 -29", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/508-4412-29-up_by_muslem.ettounssi.mp3" },
+            { name: "45 المائدة 29-45 ناقص اول التلاوة وأخرها -مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/509-4529-45--up_by_muslem.ettounssi.mp3" },
+            { name: "46 المائدة 41 - 57", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/510-4641-57-up_by_muslem.ettounssi.mp3" },
+            { name: "47 المائدة 51-69 ناقصة في بدايتها -مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/511-4751-69--up_by_muslem.ettounssi.mp3" },
+            { name: "48 المائدة 67 - 88", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/512-4867-88-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الحديد 1- 24 -ناقصة بداية التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/513-51-24--up_by_muslem.ettounssi.mp3" },
+            { name: "5 ال عمران 133-144 من الاقصى - نادرة ابوثائر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/514-5133-144--up_by_muslem.ettounssi.mp3" },
+            { name: "5 ال عمران 75-87", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/515-575-87-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الأعراف 128-149", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/516-5128-149-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الانبياء 67- نهاية السورة - ناقصة اول التلاوة وأخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/517-567---up_by_muslem.ettounssi.mp3" },
+            { name: "5 الانعام 82-94 ناقصة بداية التلاوة- 15د فقط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/518-582-94-15-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الانفال 61-75 الضحى الشرح التين العلق من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/519-561-75-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الانفطار والفجر-مسجلة من تلفزيون العراق 1965", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/520-5-1965-up_by_muslem.ettounssi.mp3" },
+            { name: "5 البقرة 218 - 224", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/521-5218-224-up_by_muslem.ettounssi.mp3" },
+            { name: "5 البقرة 75 - 92", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/522-575-92-up_by_muslem.ettounssi.mp3" },
+            { name: "5 البقرة 263-265", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/523-5263-265-up_by_muslem.ettounssi.mp3" },
+            { name: "5 التوبة 33-51 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/524-533-51-up_by_muslem.ettounssi.mp3" },
+            { name: "5 التوبة 95-112 نقص في بدايتها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/525-595-112-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الجمعة 1 - المنافقون 1 - من اذاعة لندن", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/526-51-1--up_by_muslem.ettounssi.mp3" },
+            { name: "5 الحج 60-78 والمؤمنون 1-6 من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/527-560-781-6-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الحشر الطارق الفجر العلق الفاتحة اوائل البقرة -السيدة زينب- نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/528-5---up_by_muslem.ettounssi.mp3" },
+            { name: "5 الروم 17-45 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/529-517-45-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الشعراء 1-89", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/530-51-89-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الصف 4-14 والعلق 1-5 من الاسكندرية - نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/531-54-141-5--up_by_muslem.ettounssi.mp3" },
+            { name: "5 القصص 68 -88 من الاقصر بمصر - مشوشة وجودة ضعيفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/532-568-88--up_by_muslem.ettounssi.mp3" },
+            { name: "5 المؤمنون 51-118 من ليبيا بحضور السنوسي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/533-551-118-up_by_muslem.ettounssi.mp3" },
+            { name: "5 المعارج 1 - نوح 28 ناقصة أولها وآخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/534-51-28-up_by_muslem.ettounssi.mp3" },
+            { name: "5 النجم 39 - القمر 10 مقطع رائع من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/535-539-10-up_by_muslem.ettounssi.mp3" },
+            { name: "5 النحل 51 - 74 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/536-551-74-up_by_muslem.ettounssi.mp3" },
+            { name: "5 النساء 58 - 77", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/537-558-77-up_by_muslem.ettounssi.mp3" },
+            { name: "5 الواقعة من الاية 58 الى آخرها والحديد من أولها الى الاية 5 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/538-5585-up_by_muslem.ettounssi.mp3" },
+            { name: "5 لقمان من الاية 8 الى الاية 20 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/539-5820-up_by_muslem.ettounssi.mp3" },
+            { name: "5 هود 96- 112 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/540-596-112-up_by_muslem.ettounssi.mp3" },
+            { name: "5 يوسف 30-51", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/541-530-51-up_by_muslem.ettounssi.mp3" },
+            { name: "5 يونس 53 - 70 من مصر", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/542-553-70-up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 الاسراء 1-9 الانشقاق والعلق - من المسجد الاقصى - نسخة رائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/543-5-11-9---up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 الاسراء 66 -96", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/544-5-166-96-up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 الانفطار 6- 19 الفاتحة اوائل البقرة من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/545-5-16-19-up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 الطور آخر آيتين والنجم من أولها الى الاية 18 والضحى والشرح والتين -الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/546-5-118--up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 الفتح - الحجرات - ق - من السعودية- نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/547-5-1-----up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 المؤمنون 84 - 118 تلاوة ثانية من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/548-5-184-118-up_by_muslem.ettounssi.mp3" },
+            { name: "5-1 يوسف 1-24 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/549-5-11-24-up_by_muslem.ettounssi.mp3" },
+            { name: "5-2 الطور-آخرها- والنجم 1-18 الضحى الشرح والتين -الاقصى - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/550-5-2--1-18---up_by_muslem.ettounssi.mp3" },
+            { name: "5-2 الأنفطار 6-19 الى آخرها والفاتحة وأول البقرة الأموي دمشق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/551-5-26-19-up_by_muslem.ettounssi.mp3" },
+            { name: "5-2 الاسراء 1-9 والانشقاق والعلق من الاقصى - نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/552-5-21-9--up_by_muslem.ettounssi.mp3" },
+            { name: "5-2 الاسراء 66-96 نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/553-5-266-96-up_by_muslem.ettounssi.mp3" },
+            { name: "5-2 المؤمنون 84 - 118 تلاوة ثانية من سوريا- نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/554-5-284-118--up_by_muslem.ettounssi.mp3" },
+            { name: "5-2 يوسف 1-20 من الاقصى - نسخة نقية ناقصة في آخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/555-5-21-20--up_by_muslem.ettounssi.mp3" },
+            { name: "52 الانعام 13 - 41", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/556-5213-41-up_by_muslem.ettounssi.mp3" },
+            { name: "54 الانعام 59-81", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/557-5459-81-up_by_muslem.ettounssi.mp3" },
+            { name: "55 الانعام 74 - 98", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/558-5574-98-up_by_muslem.ettounssi.mp3" },
+            { name: "57 الانعام 111- 128", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/559-57111-128-up_by_muslem.ettounssi.mp3" },
+            { name: "58 الانعام 127 - 144", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/560-58127-144-up_by_muslem.ettounssi.mp3" },
+            { name: "59 الانعام 141 - 158", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/561-59141-158-up_by_muslem.ettounssi.mp3" },
+            { name: "6 ال عمران 110-112", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/562-6110-112-up_by_muslem.ettounssi.mp3" },
+            { name: "6 ال عمران 77-80", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/563-677-80-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الأعراف 150 - 158 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/564-6150-158-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الأنفال 1-20 ستوديو تلفزيوني .. وقرأت في في 19 يناير 1965م", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/565-61-20..191965-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الاسراء 82-98 مقطع من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/566-682-98-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الانبياء 83 - الحج 5", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/567-683-5-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الانسان 1 - المرسلات 37", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/568-61-37-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الانعام 111-128من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/569-6111-128-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الانفطار 6-19 الطارق الفجر الفاتحة اوائل وخواتيم البقرة - من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/570-66-19--up_by_muslem.ettounssi.mp3" },
+            { name: "6 البقرة 246 - 251 الخمسينات", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/571-6246-251-up_by_muslem.ettounssi.mp3" },
+            { name: "6 التوبة 111-127", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/572-6111-127-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الحجرات 1-14 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/573-61-14-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الروم من الاية 17 الى الاية 54 - ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/574-61754--up_by_muslem.ettounssi.mp3" },
+            { name: "6 الشعراء 1-89 - من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/575-61-89--up_by_muslem.ettounssi.mp3" },
+            { name: "6 الصف 1-14 والعلق أولها والقارعة النصر الجامع الاموى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/576-61-14-up_by_muslem.ettounssi.mp3" },
+            { name: "6 القصص 83 - 88 والرحمن 1-12 - صلاة جمعة بحي الزمالك بمصر 1967", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/577-683-881-12-1967-up_by_muslem.ettounssi.mp3" },
+            { name: "6 المؤمنون 51-118 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/578-651-118-up_by_muslem.ettounssi.mp3" },
+            { name: "6 المطففين 18 - 36 الطارق الاعلى والغاشية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/579-618-36-up_by_muslem.ettounssi.mp3" },
+            { name: "6 المنافقون 9-11 التغابن 1-18 والعلق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/580-69-111-18-up_by_muslem.ettounssi.mp3" },
+            { name: "6 النحل 51-77", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/581-651-77-up_by_muslem.ettounssi.mp3" },
+            { name: "6 النساء 74-89", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/582-674-89-up_by_muslem.ettounssi.mp3" },
+            { name: "6 الواقعة من الاية 58 الى آخرها وأول الحديد مسجد العثمان في الكويت سنة 1966", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/583-6581966-up_by_muslem.ettounssi.mp3" },
+            { name: "6 لقمان 22- اخرها والسجدة 1-3 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/584-622-1-3-up_by_muslem.ettounssi.mp3" },
+            { name: "6 هود 106 - يوسف 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/585-6106-6-up_by_muslem.ettounssi.mp3" },
+            { name: "6 يوسف 34-52 ناقص بداية التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/586-634-52-up_by_muslem.ettounssi.mp3" },
+            { name: "6 يونس 53-72 تلاوة مختلفة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/587-653-72-up_by_muslem.ettounssi.mp3" },
+            { name: "6-1 آل عمران من الاية 189 الى 195 الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/588-6-1189195-up_by_muslem.ettounssi.mp3" },
+            { name: "6-1 التوبة 38-43 نقية جدا -الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/589-6-138-43--up_by_muslem.ettounssi.mp3" },
+            { name: "6-1 الحشرمن الاية 18 الى آخرها والطارق والفجر والعلق من الإسكندرية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/590-6-118-up_by_muslem.ettounssi.mp3" },
+            { name: "6-2 ال عمران 189-195 من الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/591-6-2189-195-up_by_muslem.ettounssi.mp3" },
+            { name: "6-2 الاسراء 70-87 من الاقصى - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/592-6-270-87--up_by_muslem.ettounssi.mp3" },
+            { name: "6-2 التوبة 38- 43 من الاقصى - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/593-6-238-43--up_by_muslem.ettounssi.mp3" },
+            { name: "6-2 الحشر 18-24 الطارق الفجر العلق - الاسكندرية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/594-6-218-24--up_by_muslem.ettounssi.mp3" },
+            { name: "60 الانعام 151- الاعراف 6", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/595-60151-6-up_by_muslem.ettounssi.mp3" },
+            { name: "62 الاعراف 31-49", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/596-6231-49-up_by_muslem.ettounssi.mp3" },
+            { name: "63 الاعراف 47-69 ( يتوفر منها مقطع 49-66 فقط) منها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/597-6347-6949-66-up_by_muslem.ettounssi.mp3" },
+            { name: "64 الاعراف 65-89 ( تبدا من الاية 67 ) ناقصة اولها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/598-6465-8967-up_by_muslem.ettounssi.mp3" },
+            { name: "65 الأعراف 88 - 128", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/599-6588-128-up_by_muslem.ettounssi.mp3" },
+            { name: "66 الأعراف 117 - 144", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/600-66117-144-up_by_muslem.ettounssi.mp3" },
+            { name: "68 الأعراف 156 - 170", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/601-68156-170-up_by_muslem.ettounssi.mp3" },
+            { name: "69 الأعراف 171- 199", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/602-69171-199-up_by_muslem.ettounssi.mp3" },
+            { name: "7 ال عمران 169- 175 الطارق الفجر - ناقصة في آخرها -من سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/603-7169-175---up_by_muslem.ettounssi.mp3" },
+            { name: "7 آل عمران 149 - 152", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/604-7149-152-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الاعراف 156-172", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/605-7156-172-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الانسان الفجر الفاتحة اوائل البقرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/606-7-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الانعام 144-154 جزء من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/607-7144-154-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الانفال 1-18 من الروائع", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/608-71-18-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الانفطار من الاية 6 الى آخرها والبروج كاملة والبلد كاملة الستينات -الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/609-76--up_by_muslem.ettounssi.mp3" },
+            { name: "7 البروج والطارق الاعلى الغاشية الفجر- ناقصة بدايتها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/610-7--up_by_muslem.ettounssi.mp3" },
+            { name: "7 البقرة 107-128 ناقصة اول و اخر التلاوة-مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/611-7107-128--up_by_muslem.ettounssi.mp3" },
+            { name: "7 البقرة 272-284", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/612-7272-284-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الحجرات 14 - ق 40 ناقصة اية البداية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/613-714-40-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الحشر 18-24 والعلق 1-8 من مصر 1969- من نوادر مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/614-718-241-81969--up_by_muslem.ettounssi.mp3" },
+            { name: "7 الروم 17-40 من المسجد الاموي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/615-717-40-up_by_muslem.ettounssi.mp3" },
+            { name: "7 الشعراء 123 - 227 ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/616-7123-227-up_by_muslem.ettounssi.mp3" },
+            { name: "7 القصص 68- 88 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/617-768-88-up_by_muslem.ettounssi.mp3" },
+            { name: "7 القمر آخر آيتين والرحمن من أولها الى الاية 9 جلسة خاصة من العراق", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/618-79-up_by_muslem.ettounssi.mp3" },
+            { name: "7 المؤمنون 1- 22 والفجر والبلد والعلق لالا مصطفى باشا- سوريا 1958", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/619-71-22-1958-up_by_muslem.ettounssi.mp3" },
+            { name: "7 النحل 64-89 من تلاوات سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/620-764-89-up_by_muslem.ettounssi.mp3" },
+            { name: "7 النساء من الاية 79 الى الاية 87", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/621-77987-up_by_muslem.ettounssi.mp3" },
+            { name: "7 يوسف 102-111 الرعد 1-14 ناقصة اية البدءوالختام", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/622-7102-1111-14-up_by_muslem.ettounssi.mp3" },
+            { name: "7+آل+عمران+من+الاية+95+الى+الاية+115", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/623-795115-uP_bY_mUSLEm.eTTounssi.mp3" },
+            { name: "7-1 الاسراء 70-87 من المسجد الكبير بالكويت 1966 -نسخة اصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/624-7-170-871966--up_by_muslem.ettounssi.mp3" },
+            { name: "7-1 التوبة 122- يونس 17 القاهرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/625-7-1122-17-up_by_muslem.ettounssi.mp3" },
+            { name: "7-1 التوبة38-44 من الجامع الكبير بالكويت", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/626-7-138-44-up_by_muslem.ettounssi.mp3" },
+            { name: "7-1 لقمان من الاية 8 الى الاية 30", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/627-7-1830-up_by_muslem.ettounssi.mp3" },
+            { name: "7-2 ال عمران 169-175 الطارق والفجر - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/628-7-2169-175--up_by_muslem.ettounssi.mp3" },
+            { name: "7-2 الاسراء 70-87 من المسجد الكبير بالكويت 1966 -نسخة ثانية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/629-7-270-871966--up_by_muslem.ettounssi.mp3" },
+            { name: "7-2 التوبة 122- يونس 17 القاهرة -صدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/630-7-2122-17--up_by_muslem.ettounssi.mp3" },
+            { name: "7-2 التوبة 38-44 الجامع الكبير بالكويت -نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/631-7-238-44--up_by_muslem.ettounssi.mp3" },
+            { name: "7-3 لقمان 8-30 من المسجد الكبير بالكويت - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/632-7-38-30--up_by_muslem.ettounssi.mp3" },
+            { name: "7-4 لقمان 8-30 من المسجد الكبير بالكويت 1966 النسخة الكاملة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/633-7-48-301966-up_by_muslem.ettounssi.mp3" },
+            { name: "73 الانفال 41-63", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/634-7341-63-up_by_muslem.ettounssi.mp3" },
+            { name: "74 الانفال 61- التوبة 5 - ناقصة الاية (61) فقط", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/635-7461-5-61-up_by_muslem.ettounssi.mp3" },
+            { name: "75 التوبة 1- 22", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/636-751-22-up_by_muslem.ettounssi.mp3" },
+            { name: "76 التوبة 19 - 35", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/637-7619-35-up_by_muslem.ettounssi.mp3" },
+            { name: "77 التوبة 34 - 53", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/638-7734-53-up_by_muslem.ettounssi.mp3" },
+            { name: "8 البقرة 284-286 وال عمران 1-14 من اذاعة سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/639-8284-2861-14-up_by_muslem.ettounssi.mp3" },
+            { name: "8 آل عمران 159 - 160", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/640-8159-160-up_by_muslem.ettounssi.mp3" },
+            { name: "8 ال عمران 102-115", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/641-8102-115-up_by_muslem.ettounssi.mp3" },
+            { name: "8 الأعراف 159- 170 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/642-8159-170-up_by_muslem.ettounssi.mp3" },
+            { name: "8 الانعام 151-165 سوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/643-8151-165-up_by_muslem.ettounssi.mp3" },
+            { name: "8 البقرة 124-143", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/644-8124-143-up_by_muslem.ettounssi.mp3" },
+            { name: "8 الحشر 18-24 والفجر كاملة - من مسجد المرسي ابو العباس - بالاسكندرية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/645-818-24---up_by_muslem.ettounssi.mp3" },
+            { name: "8 الروم 17-40 من المسجد الاموي 1960", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/646-817-401960-up_by_muslem.ettounssi.mp3" },
+            { name: "8 الشعراء 69 - 89 الفجر العلق القارعة الهمزة الاخلاص - المسجد الاموي بسوريا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/647-869-89--up_by_muslem.ettounssi.mp3" },
+            { name: "8 الضحى الشرح التين العلق القارعة الفاتحة اوائل وخواتيم البقرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/648-8-up_by_muslem.ettounssi.mp3" },
+            { name: "8 الغاشية 19-26 والفجر والفاتحة وأول البقرة الاقصى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/649-819-26-up_by_muslem.ettounssi.mp3" },
+            { name: "8 القصص 68-88 من المسجد الاموي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/650-868-88-up_by_muslem.ettounssi.mp3" },
+            { name: "8 المرسلات 41-النبأ 40 ناقصة اول وختام التلاوة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/651-841-40-up_by_muslem.ettounssi.mp3" },
+            { name: "8 النحل 90 - 115 من ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/652-890-115-up_by_muslem.ettounssi.mp3" },
+            { name: "8 النساء 100-134", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/653-8100-134-up_by_muslem.ettounssi.mp3" },
+            { name: "8-1 المؤمنون 1-22 الفجر والعلق 1-8 -ناقصة بدايتها- من مسجد لالامصطفى باشا - تلاوة اخرى - رفعها الاستاذ هشام المنشاوي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/654-8-11-221-8-----up_by_muslem.ettounssi.mp3" },
+            { name: "8-2 المؤمنون 1-22 الفجر العلق - من لالا مصطفى باشا - رفعها هشام", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/655-8-21-22---up_by_muslem.ettounssi.mp3" },
+            { name: "80 التوبة 75 - 94", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/656-8075-94-up_by_muslem.ettounssi.mp3" },
+            { name: "81 التوبة 93 - 110", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/657-8193-110-up_by_muslem.ettounssi.mp3" },
+            { name: "82 التوبة 111 - 129 آخرها", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/658-82111-129-up_by_muslem.ettounssi.mp3" },
+            { name: "83 التوبة 122 - يونس 10", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/659-83122-10-up_by_muslem.ettounssi.mp3" },
+            { name: "84 يونس 11 - 26", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/660-8411-26-up_by_muslem.ettounssi.mp3" },
+            { name: "85 يونس 26 - 52", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/661-8526-52-up_by_muslem.ettounssi.mp3" },
+            { name: "86 يونس 53 - 72", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/662-8653-72-up_by_muslem.ettounssi.mp3" },
+            { name: "87 يونس 71 - 94", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/663-8771-94-up_by_muslem.ettounssi.mp3" },
+            { name: "88 يونس 90 - هود 5", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/664-8890-5-up_by_muslem.ettounssi.mp3" },
+            { name: "89 هود 6-28", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/665-896-28-up_by_muslem.ettounssi.mp3" },
+            { name: "9 الشعراء 52- 88 نسخة اصلية", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/666-952-88-up_by_muslem.ettounssi.mp3" },
+            { name: "9 آل عمران 133-152", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/667-9133-152-up_by_muslem.ettounssi.mp3" },
+            { name: "9 الاعراف 173-196 ناقصة اية البدء", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/668-9173-196-up_by_muslem.ettounssi.mp3" },
+            { name: "9 البقرة 142-164", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/669-9142-164-up_by_muslem.ettounssi.mp3" },
+            { name: "9 البقرة 177 -188 ناقص بداية التلاوة - من الروائع", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/670-9177-188--up_by_muslem.ettounssi.mp3" },
+            { name: "9 الروم 17-30 الضحى الشرح الفاتحة و اوائل البقرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/671-917-30-up_by_muslem.ettounssi.mp3" },
+            { name: "9 النحل 95-114 ناقصة في بدايتها - من تلاوة مفقودة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/672-995-114--up_by_muslem.ettounssi.mp3" },
+            { name: "9 النساء 135-141", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/673-9135-141-up_by_muslem.ettounssi.mp3" },
+            { name: "9 النساء 36 -40", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/674-936-40-up_by_muslem.ettounssi.mp3" },
+            { name: "9-1 المؤمنون 84- 118 الرحمن 1-16 من سوريا - نسخة الاخ اصيل - رفعها هشام المنشاوي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/675-9-184-1181-16---up_by_muslem.ettounssi.mp3" },
+            { name: "9-1 الإنفطار 1-19 والفجر كاملة و البلد كاملة الجامع الكبير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/676-9-11-19-up_by_muslem.ettounssi.mp3" },
+            { name: "9-1 الحشر18-24 الفجرالعلق الفاتحة اوائل و اواخر البقرة -ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/677-9-118-24--up_by_muslem.ettounssi.mp3" },
+            { name: "9-1 القصص 1-14 من الاقصى - نسخة مزامير", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/678-9-11-14--up_by_muslem.ettounssi.mp3" },
+            { name: "9-2 القصص 1-14 من الاقصى - نسخة اخرى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/679-9-21-14--up_by_muslem.ettounssi.mp3" },
+            { name: "9-2 الانفطار 1-19 الفجر والبلد- الكويت 1966- نسخة اصلية رائعة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/680-9-21-19-1966--up_by_muslem.ettounssi.mp3" },
+            { name: "9-2 الحشر الفجرالعلق الفاتحة اوائل واواخر البقرة -ليبيا", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/681-9-2--up_by_muslem.ettounssi.mp3" },
+            { name: "9-2 المؤمنون 84- 118 والرحمن1-16 سوريا-نسخة اخرى بصدى", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/682-9-284-1181-16--up_by_muslem.ettounssi.mp3" },
+            { name: "9-3 الانفطار 1-19 الفجر والبلد - الكويت 1966 - نسخة مختصرة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/683-9-31-19-1966--up_by_muslem.ettounssi.mp3" },
+            { name: "90 هود 24 - 47", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/684-9024-47-up_by_muslem.ettounssi.mp3" },
+            { name: "91 هود 41 - 63", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/685-9141-63-up_by_muslem.ettounssi.mp3" },
+            { name: "92 هود 61 - 85", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/686-9261-85-up_by_muslem.ettounssi.mp3" },
+            { name: "93 هود 84 - 112", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/687-9384-112-up_by_muslem.ettounssi.mp3" },
+            { name: "94 هود 108 - يوسف 10", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/688-94108-10-up_by_muslem.ettounssi.mp3" },
+            { name: "95 يوسف 7-29", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/689-957-29-up_by_muslem.ettounssi.mp3" },
+            { name: "96 يوسف 30-53", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/690-9630-53-up_by_muslem.ettounssi.mp3" },
+            { name: "97 يوسف 53-80 نقص اية الختام - مضافة", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/691-9753-80--up_by_muslem.ettounssi.mp3" },
+            { name: "98 يوسف 77-101", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/692-9877-101-up_by_muslem.ettounssi.mp3" },
+            { name: "99 يوسف 101 - الرعد 13", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/693-99101-13-up_by_muslem.ettounssi.mp3" },
+            { name: "Duha Sherh Tien Alaq Takathur Fateha", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/694-duhaSherhTienAlaqTakathurFateha-up_by_muslem.ettounssi.mp3" },
+            { name: "يونس 1- 26 تلاوة مركبة عند دقيقة 16 من تلاوة 1 و تلاوة 4", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/695-1-261614-up_by_muslem.ettounssi.mp3" },
+            { name: "تم رفع هذه المادة بواسطة مُسلم التونسي", url: "https://archive.org/download/Torath_Mensheoui-1_uP_bY_mUSLEm/999.mp3" },
+        ];
+
+        // --- جلب العناصر من الصفحة ---
+        const murattalList = document.getElementById('murattal-list');
+        const rawaeDropdown = document.getElementById('rawaeDropdown');
+        const playRawaeBtn = document.getElementById('playRawaeBtn');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playerContainer = document.getElementById('playerContainer');
+        const playerTitle = document.getElementById('playerTitle');
+        const closePlayerBtn = document.getElementById('closePlayerBtn');
+        const sleepTimerBtn = document.getElementById('sleepTimerBtn');
+        const sleepTimerModal = document.getElementById('sleepTimerModal');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const timerStatusDiv = document.getElementById('timerStatus');
+        const timerCountdownSpan = document.getElementById('timerCountdown');
+
+        // --- متغيرات عامة للتشغيل التلقائي ---
+        let currentPlaylist = null; // 'murattal' أو 'rawae'
+        let currentTrackIndex = -1;
+
+        // --- متغيرات مؤقت النوم ---
+        let sleepTimerInterval = null;
+        let sleepTimerEndTime = 0;
+
+        // --- دوال بناء القوائم ---
+        function createMurattalList() {
+            murattalData.forEach((surah, index) => {
+                const item = document.createElement('div');
+                item.className = 'surah-item';
+                item.textContent = surah.name;
+                item.dataset.index = index; // تخزين الفهرس
+                item.addEventListener('click', () => playAudio(surah.url, surah.name, 'murattal', index));
+                murattalList.appendChild(item);
+            });
+        }
+
+        function populateRawaeDropdown() {
+            rawaeData.forEach((recitation, index) => {
+                const option = document.createElement('option');
+                option.value = recitation.url;
+                option.textContent = recitation.name;
+                option.dataset.index = index; // تخزين الفهرس في الخيار أيضاً
+                rawaeDropdown.appendChild(option);
+            });
+        }
+
+        // --- دالة تشغيل الصوت مع تحديث الحالة ---
+        function playAudio(url, title, playlist, index) {
+            // إلغاء تحديد السورة الحالية
+            document.querySelectorAll('.surah-item').forEach(el => el.classList.remove('playing'));
+
+            // تحديث القائمة والمسار الحالي
+            currentPlaylist = playlist;
+            currentTrackIndex = index;
+
+            // تشغيل الصوت
+            audioPlayer.src = url;
+            playerTitle.textContent = title;
+            playerContainer.classList.add('active');
+            audioPlayer.play();
+
+            // تحديث المؤشر البصري (playing) بناءً على القائمة
+            if (playlist === 'murattal' && index >= 0) {
+                const items = document.querySelectorAll('.surah-item');
+                if (items[index]) {
+                    items[index].classList.add('playing');
+                    // تمرير الشاشة للعنصر النشط إذا لزم الأمر
+                    items[index].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+
+            // إلغاء مؤقت النوم إذا كان نشطًا
+            if (sleepTimerInterval) {
+                cancelSleepTimer();
+            }
+        }
+
+        // --- دالة إلغاء مؤقت النوم ---
+        function cancelSleepTimer() {
+            if (sleepTimerInterval) {
+                clearInterval(sleepTimerInterval);
+                sleepTimerInterval = null;
+            }
+            sleepTimerBtn.classList.remove('active');
+            timerStatusDiv.style.display = 'none';
+        }
+
+        // --- دالة تعيين مؤقت النوم ---
+        function setSleepTimer() {
+            const selectedOption = document.querySelector('.timer-option.selected');
+            if (!selectedOption) {
+                showMessage('الرجاء اختيار وقت للمؤقت');
+                return;
+            }
+            const minutes = parseInt(selectedOption.dataset.minutes);
+            sleepTimerEndTime = Date.now() + (minutes * 60 * 1000);
+            
+            sleepTimerInterval = setInterval(updateSleepTimer, 1000);
+            sleepTimerBtn.classList.add('active');
+            timerStatusDiv.style.display = 'block';
+            closeSleepTimerModal();
+        }
+
+        // --- دالة تحديث عرض مؤقت النوم ---
+        function updateSleepTimer() {
+            const now = Date.now();
+            const remaining = sleepTimerEndTime - now;
+            
+            if (remaining <= 0) {
+                audioPlayer.pause();
+                playerContainer.classList.remove('active');
+                playerTitle.textContent = 'تم إيقاف التشغيل حسب مؤقت النوم';
+                cancelSleepTimer();
+            } else {
+                const minutes = Math.floor(remaining / 60000);
+                const seconds = Math.floor((remaining % 60000) / 1000);
+                timerCountdownSpan.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        // --- دالة فتح نافذة مؤقت النوم ---
+        function toggleSleepTimer() {
+            if (sleepTimerInterval) {
+                cancelSleepTimer();
+            } else {
+                sleepTimerModal.style.display = 'flex';
+                setupTimerOptions();
+            }
+        }
+
+        // --- دالة إعداد خيارات مؤقت النوم ---
+        function setupTimerOptions() {
+            const timerOptions = document.querySelectorAll('.timer-option');
+            timerOptions.forEach(option => {
+                option.onclick = () => {
+                    timerOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                };
+            });
+        }
+
+        // --- دالة إغلاق نافذة مؤقت النوم ---
+        function closeSleepTimerModal() {
+            sleepTimerModal.style.display = 'none';
+        }
+
+        // --- دالة المشاركة ---
+        function shareApp() {
+            const shareData = {
+                title: 'مصحف الشيخ محمد صديق المنشاوي',
+                text: 'استمع إلى تلاوات القرآن الكريم بصوت الشيخ المنشاوي',
+                url: window.location.href
+            };
+            if (navigator.share) {
+                navigator.share(shareData).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(`${shareData.title}\n${shareData.text}\n${shareData.url}`).then(() => {
+                    showMessage('تم نسخ الرابط إلى الحافظة!');
+                }).catch(() => {
+                    showMessage('فشل النسخ، يرجى نسخ الرابط يدوياً');
+                });
+            }
+        }
+
+        // --- دالة الإبلاغ عن رابط معطل ---
+        function reportBrokenLink() {
+            const phoneNumber = '+201092116092';
+            const message = 'يوجد رابط معطلب في مصحف الشيخ محمد صديق المنشاوي، يرجى التحقق';
+            const whatsappUrl = `https://wa.me/${phoneNumber.replace('+', '')}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- دالة عرض رسالة ---
+        function showMessage(message) {
+            alert(message);
+        }
+
+        // --- دالة الرجوع ---
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // --- مستمعي الأحداث ---
+        playRawaeBtn.addEventListener('click', () => {
+            const selectedUrl = rawaeDropdown.value;
+            const selectedName = rawaeDropdown.options[rawaeDropdown.selectedIndex].text;
+            const selectedIndex = rawaeDropdown.selectedIndex - 1; // -1 لأن أول خيار هو "اختر..."
+            if (selectedUrl) {
+                playAudio(selectedUrl, selectedName, 'rawae', selectedIndex);
+            }
+        });
+
+        closePlayerBtn.addEventListener('click', () => {
+            audioPlayer.pause();
+            playerContainer.classList.remove('active');
+            document.querySelectorAll('.surah-item').forEach(el => el.classList.remove('playing'));
+        });
+
+        // === التعديل الأهم: منطق التشغيل التلقائي عند انتهاء المقطع ===
+        audioPlayer.addEventListener('ended', () => {
+            let nextTrack = null;
+            let nextIndex = -1;
+            let nextPlaylist = currentPlaylist;
+
+            // 1. التعامل مع قائمة المصحف المرتل
+            if (currentPlaylist === 'murattal') {
+                if (currentTrackIndex < murattalData.length - 1) {
+                    nextIndex = currentTrackIndex + 1;
+                    nextTrack = murattalData[nextIndex];
+                }
+            }
+            // 2. التعامل مع قائمة روائع المنشاوي
+            else if (currentPlaylist === 'rawae') {
+                // التحقق من وجود عنصر تالي
+                if (currentTrackIndex < rawaeData.length - 1) {
+                    nextIndex = currentTrackIndex + 1;
+                    nextTrack = rawaeData[nextIndex];
+                    // تحديث القائمة المنسدلة لتظهر الخيار الجديد
+                    rawaeDropdown.selectedIndex = nextIndex + 1; // +1 بسبب العنصر الافتراضي
+                }
+            }
+
+            // تنفيذ التشغيل التالي إذا وجد
+            if (nextTrack) {
+                playAudio(nextTrack.url, nextTrack.name, nextPlaylist, nextIndex);
+            } else {
+                // انتهت القائمة، إخفاء المشغل وتنظيف المؤشرات
+                playerContainer.classList.remove('active');
+                document.querySelectorAll('.surah-item').forEach(el => el.classList.remove('playing'));
+            }
+        });
+
+        // --- تشغيل الدوال عند تحميل الصفحة ---
+        document.addEventListener('DOMContentLoaded', () => {
+            createMurattalList();
+            populateRawaeDropdown();
+        });
+    </script>
+</body>
+</html>
