@@ -155,6 +155,28 @@ body.light-mode .hijri-date-box {
   line-height: 1.5;
 }
 
+
+/* عداد رمضان */
+.title-wrap { position: relative; }
+.ramadan-countdown {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-60%); z-index: 2;
+  display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(145deg, rgba(20,45,30,0.96), rgba(18,18,18,0.96));
+  border: 1px solid rgba(212,175,55,0.55);
+  border-radius: 999px; padding: 4px 12px;
+  font-family: 'Cairo', sans-serif; font-size: 0.8em; line-height: 1.3; color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35); white-space: nowrap;
+}
+.rc-moon { color:#e8c766; animation: rcGlow 3s ease-in-out infinite; }
+@keyframes rcGlow { 0%,100% { text-shadow:0 0 3px rgba(232,199,102,.4);} 50% { text-shadow:0 0 10px rgba(232,199,102,.95);} }
+.rc-txt b { color:#8be28f; font-variant-numeric:tabular-nums; }
+.rc-exp { font-size:0.75em; opacity:.7; }
+@media (max-width: 768px) {
+
+  .ramadan-countdown { position: static; transform: none; width: fit-content; margin: 0 auto 6px; font-size: 0.72em; padding: 3px 10px; }
+  .rc-exp { display:none; }
+}
+
 /* Header */
 h1 {
   font-family: 'Amiri', serif;
@@ -934,12 +956,19 @@ body.light-mode .volume-slider { background: #ddd; }
 </div>
 
 <!-- العنوان الرئيسي -->
+<div class="title-wrap">
+<div class="ramadan-countdown" id="ramadanCountdown" aria-live="off" title="المتوقع 8 فبراير 2027 (حسب الحسابات الفلكية)">
+  <span class="rc-moon">🌙</span>
+  <span class="rc-txt"><span id="rcLabel">رمضان بعد</span> <b id="rcD">--</b> <span id="rcDl">يوم</span> <b id="rcHM"></b></span>
+  <span class="rc-exp" id="rcNote">(متوقع)</span>
+</div>
 <h1>
   <span class="main-title"><span class="quran-bracket-top">﴿</span><span id="quranRadioTitle">راديو قرآن</span><span class="quran-bracket-top">﴾</span></span>
   <span id="subtitleText">صفحة</span>
   <a href="https://www.facebook.com/lakel7amd" target="_blank" rel="noopener noreferrer" id="facebookPageLink" aria-label="صفحة الفيسبوك">اللهم لك الحمد</a>
 </h1>
 
+</div>
 <div class="animated-charity-text" id="charityText">صدقة جارية لجميع أموات المسلمين</div>
 
 <!-- حاوية الأزرار الرئيسية -->
@@ -2365,8 +2394,33 @@ function setLanguage(lang, persist) {
   document.title = translations[lang].quranRadio;
 }
 
+// === عداد رمضان 1448 (المتوقع فلكيًا: الاثنين 8 فبراير 2027، والموعد الفعلي بحسب رؤية الهلال) ===
+const RAMADAN_START = Date.UTC(2027, 1, 7, 22, 0, 0); // 8 فبراير 2027 00:00 بتوقيت القاهرة
+function updateRamadanCountdown() {
+  const el = document.getElementById('ramadanCountdown');
+  if (!el) return;
+  const en = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+  const diff = RAMADAN_START - Date.now();
+  const set = (id, t) => { const n = document.getElementById(id); if (n) n.textContent = t; };
+  el.title = en ? 'Expected Feb 8, 2027 (astronomical; depends on moon sighting)' : 'المتوقع 8 فبراير 2027 (حسب الحسابات الفلكية)';
+  if (diff <= 0) {
+    set('rcLabel', en ? 'Ramadan Mubarak' : 'رمضان مبارك');
+    set('rcD', ''); set('rcDl', ''); set('rcHM', ''); set('rcNote', '');
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  set('rcLabel', en ? 'Ramadan in' : 'رمضان بعد');
+  set('rcD', d); set('rcDl', en ? 'days' : 'يوم');
+  set('rcHM', String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0'));
+  set('rcNote', en ? '(expected)' : '(متوقع)');
+}
+updateRamadanCountdown();
+setInterval(updateRamadanCountdown, 30000);
+
 function toggleLanguage() { 
-  setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'); 
+  setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'); updateRamadanCountdown(); 
   showToast(currentLanguage === 'ar' ? '🌍 تم التغيير إلى العربية' : '🌍 Changed to English');
 }
 
