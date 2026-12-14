@@ -156,26 +156,27 @@ body.light-mode .hijri-date-box {
 }
 
 
-/* عداد رمضان */
-.title-wrap { position: relative; }
+/* عداد رمضان — بطاقة مصغّرة على شكل مرجع التصميم (أصغر) */
 .ramadan-countdown {
-  position: absolute; right: 12px; top: 50%; transform: translateY(-60%); z-index: 2;
-  display: flex; align-items: center; gap: 6px;
-  background: linear-gradient(145deg, rgba(20,45,30,0.96), rgba(18,18,18,0.96));
-  border: 1px solid rgba(212,175,55,0.55);
-  border-radius: 999px; padding: 4px 12px;
-  font-family: 'Cairo', sans-serif; font-size: 0.8em; line-height: 1.3; color: #fff;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.35); white-space: nowrap;
+  width: min(340px, 92vw); margin: 6px auto 14px;
+  background: linear-gradient(160deg, #0d2a1b 0%, #0b1a13 100%);
+  border: 1px solid rgba(212,175,55,0.45); border-radius: 14px;
+  padding: 8px 10px 7px; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  font-family: 'Cairo', sans-serif; color: #fff; text-align: center;
+  position: relative; z-index: 3;
 }
+.rc-head { display:flex; align-items:center; justify-content:center; gap:5px; font-size:0.8em; line-height:1.25; flex-wrap:wrap; }
 .rc-moon { color:#e8c766; animation: rcGlow 3s ease-in-out infinite; }
 @keyframes rcGlow { 0%,100% { text-shadow:0 0 3px rgba(232,199,102,.4);} 50% { text-shadow:0 0 10px rgba(232,199,102,.95);} }
-.rc-txt b { color:#8be28f; font-variant-numeric:tabular-nums; }
-.rc-exp { font-size:0.75em; opacity:.7; }
-@media (max-width: 768px) {
-
-  .ramadan-countdown { position: static; transform: none; width: fit-content; margin: 0 auto 6px; font-size: 0.72em; padding: 3px 10px; }
-  .rc-exp { display:none; }
-}
+.rc-title { font-weight:700; color:#f2d98a; }
+.rc-date { font-size:0.78em; color:#e0c36a; opacity:.9; }
+.rc-sub { font-size:0.6em; color:#c9d8cc; opacity:.8; margin-top:3px; line-height:1.35; }
+.rc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:6px; }
+.rc-cell { background:rgba(255,255,255,0.055); border:1px solid rgba(212,175,55,0.22); border-radius:8px; padding:4px 2px 3px; display:flex; flex-direction:column; align-items:center; gap:1px; }
+.rc-num { font-size:1.05em; font-weight:700; color:#ffd76e; line-height:1.1; font-variant-numeric:tabular-nums; }
+.rc-lab { font-size:0.55em; color:#b9c9bd; line-height:1.1; }
+.rc-here { font-size:0.95em; font-weight:700; color:#8be28f; padding:5px 0 2px; }
+.rc-dua { font-size:0.6em; color:#cfe3d2; opacity:.85; margin-top:6px; }
 
 /* Header */
 h1 {
@@ -957,11 +958,6 @@ body.light-mode .volume-slider { background: #ddd; }
 
 <!-- العنوان الرئيسي -->
 <div class="title-wrap">
-<div class="ramadan-countdown" id="ramadanCountdown" aria-live="off" title="المتوقع 8 فبراير 2027 (حسب الحسابات الفلكية)">
-  <span class="rc-moon">🌙</span>
-  <span class="rc-txt"><span id="rcLabel">رمضان بعد</span> <b id="rcD">--</b> <span id="rcDl">يوم</span> <b id="rcHM"></b></span>
-  <span class="rc-exp" id="rcNote">(متوقع)</span>
-</div>
 <h1>
   <span class="main-title"><span class="quran-bracket-top">﴿</span><span id="quranRadioTitle">راديو قرآن</span><span class="quran-bracket-top">﴾</span></span>
   <span id="subtitleText">صفحة</span>
@@ -969,6 +965,24 @@ body.light-mode .volume-slider { background: #ddd; }
 </h1>
 
 </div>
+<!-- عداد رمضان (بطاقة مصغّرة) -->
+<div class="ramadan-countdown" id="ramadanCountdown" aria-live="off" title="المتوقع 8 فبراير 2027 (حسب الحسابات الفلكية)">
+  <div class="rc-head">
+    <i class="fas fa-moon rc-moon" aria-hidden="true"></i>
+    <span class="rc-title" id="rcTitle">العد التنازلي لرمضان</span>
+    <span class="rc-date" id="rcDate">1448 هـ (8 فبراير 2027)</span>
+  </div>
+  <div class="rc-sub" id="rcSub">الوقت المتبقي لحلول شهر رمضان المبارك (وفق الحساب الفلكي):</div>
+  <div class="rc-grid" id="rcGrid">
+    <div class="rc-cell"><b class="rc-num" id="rcD">--</b><span class="rc-lab" id="rcDl">يوم</span></div>
+    <div class="rc-cell"><b class="rc-num" id="rcH">--</b><span class="rc-lab" id="rcHl">ساعة</span></div>
+    <div class="rc-cell"><b class="rc-num" id="rcM">--</b><span class="rc-lab" id="rcMl">دقيقة</span></div>
+    <div class="rc-cell"><b class="rc-num" id="rcS">--</b><span class="rc-lab" id="rcSl">ثانية</span></div>
+  </div>
+  <div class="rc-here" id="rcHere" style="display:none"><i class="fas fa-moon" aria-hidden="true"></i> <span id="rcHereTxt">رمضان مبارك</span></div>
+  <div class="rc-dua">اللهم بلغنا رمضان لا فاقدين ولا مفقودين</div>
+</div>
+
 <div class="animated-charity-text" id="charityText">صدقة جارية لجميع أموات المسلمين</div>
 
 <!-- حاوية الأزرار الرئيسية -->
@@ -2402,22 +2416,40 @@ function updateRamadanCountdown() {
   const en = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
   const diff = RAMADAN_START - Date.now();
   const set = (id, t) => { const n = document.getElementById(id); if (n) n.textContent = t; };
+  const grid = document.getElementById('rcGrid');
+  const here = document.getElementById('rcHere');
   el.title = en ? 'Expected Feb 8, 2027 (astronomical; depends on moon sighting)' : 'المتوقع 8 فبراير 2027 (حسب الحسابات الفلكية)';
+  set('rcTitle', en ? 'Ramadan countdown' : 'العد التنازلي لرمضان');
+  set('rcDate', en ? '1448 AH (Feb 8, 2027)' : '1448 هـ (8 فبراير 2027)');
   if (diff <= 0) {
-    set('rcLabel', en ? 'Ramadan Mubarak' : 'رمضان مبارك');
-    set('rcD', ''); set('rcDl', ''); set('rcHM', ''); set('rcNote', '');
+    if (grid) grid.style.display = 'none';
+    if (here) {
+      here.style.display = 'block';
+      const ht = document.getElementById('rcHereTxt');
+      if (ht) ht.textContent = en ? 'Ramadan Mubarak' : 'رمضان مبارك';
+    }
+    set('rcSub', en ? 'The blessed month has begun' : 'حلّ شهر رمضان المبارك');
     return;
   }
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor(diff % 86400000 / 3600000);
-  const m = Math.floor(diff % 3600000 / 60000);
-  set('rcLabel', en ? 'Ramadan in' : 'رمضان بعد');
-  set('rcD', d); set('rcDl', en ? 'days' : 'يوم');
-  set('rcHM', String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0'));
-  set('rcNote', en ? '(expected)' : '(متوقع)');
+  if (grid) grid.style.display = '';
+  if (here) here.style.display = 'none';
+  set('rcSub', en ? 'Time left until the blessed month of Ramadan (astronomical estimate):' : 'الوقت المتبقي لحلول شهر رمضان المبارك (وفق الحساب الفلكي):');
+  const total = Math.floor(diff / 1000);
+  const d = Math.floor(total / 86400);
+  const h = Math.floor((total % 86400) / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const sec = total % 60;
+  set('rcD', d);
+  set('rcH', String(h).padStart(2, '0'));
+  set('rcM', String(m).padStart(2, '0'));
+  set('rcS', String(sec).padStart(2, '0'));
+  set('rcDl', en ? 'days' : 'يوم');
+  set('rcHl', en ? 'hours' : 'ساعة');
+  set('rcMl', en ? 'min' : 'دقيقة');
+  set('rcSl', en ? 'sec' : 'ثانية');
 }
 updateRamadanCountdown();
-setInterval(updateRamadanCountdown, 30000);
+setInterval(updateRamadanCountdown, 1000);
 
 function toggleLanguage() { 
   setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'); updateRamadanCountdown(); 
@@ -2660,4 +2692,4 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 </body>
-        </html>
+  </html>
