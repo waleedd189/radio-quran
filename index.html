@@ -74,6 +74,7 @@ body {
   color: var(--text-color);
   text-align: center;
   padding: 80px 10px 80px;
+  padding-top: max(80px, var(--top-space, 0px));
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
@@ -595,14 +596,14 @@ body.light-mode .daily-dua-box .dua-text {
 .floating-buttons {
   position: fixed;
   top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline-end: 15px;
   z-index: 1000;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  justify-content: center;
-  width: 90%;
+  justify-content: flex-end;
+  width: auto;
+  max-width: calc(100% - 30px);
 }
 
 .fab {
@@ -791,7 +792,7 @@ body.light-mode .volume-slider { background: #ddd; }
 
 /* تحسينات للجوال */
 @media (max-width: 768px) {
-  body { padding: 15px 5px 80px; }
+  body { padding: 15px 5px 80px; padding-top: var(--top-space, 62px); }
   
   .top-bar {
     flex-direction: row;
@@ -828,7 +829,7 @@ body.light-mode .volume-slider { background: #ddd; }
   .main-title { font-size: 1.3em !important; }
   .quran-bracket-top { font-size: 0.5em !important; }
   
-  .floating-buttons { top: 10px; width: 98%; }
+  .floating-buttons { top: 10px; inset-inline-end: 8px; max-width: calc(100% - 16px); }
   .fab { padding: 6px 12px; font-size: 0.8em; }
   
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
@@ -2405,6 +2406,7 @@ function setLanguage(lang, persist) {
   
   updateHijriDate();
   initializeStations();
+  if (typeof syncTopSpace === 'function') syncTopSpace();
   document.title = translations[lang].quranRadio;
 }
 
@@ -2580,6 +2582,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   loadTheme();
   setLanguage(loadLanguage(), false);
+  syncTopSpace();
   setupGlobalPlayerListeners();
   
   initVolume();
@@ -2591,6 +2594,23 @@ document.addEventListener('DOMContentLoaded', () => {
   
   showToast('🌙 مرحباً بك في راديو قرآن');
 });
+
+// === مساحة علوية تمنع تغطية أزرار المشاركة/الوضع/اللغة للتاريخ الهجري ===
+function syncTopSpace() {
+  const fb = document.querySelector('.floating-buttons');
+  if (!fb) return;
+  const rect = fb.getBoundingClientRect();
+  if (!rect.height) return;
+  document.documentElement.style.setProperty('--top-space', Math.ceil(rect.bottom + 14) + 'px');
+}
+window.addEventListener('resize', syncTopSpace);
+window.addEventListener('load', syncTopSpace);
+if (window.ResizeObserver) {
+  document.addEventListener('DOMContentLoaded', () => {
+    const fb = document.querySelector('.floating-buttons');
+    if (fb) new ResizeObserver(syncTopSpace).observe(fb);
+  });
+}
 
 // === كشف الاتصال بالإنترنت ===
 window.addEventListener('online', () => showToast('✅ تم استعادة الاتصال بالإنترنت'));
